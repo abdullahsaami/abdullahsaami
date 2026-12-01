@@ -158,7 +158,9 @@ function sparkline(points, width, height, x, y) {
   const last = coords[coords.length - 1]?.split(',') ?? [`${x}`, `${y + height}`];
   return `
     <polygon points="${area}" fill="rgba(90,209,216,0.08)"/>
-    <polyline points="${coords.join(' ')}" fill="none" stroke="${ACCENT}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${coords.join(' ')}" fill="none" stroke="${ACCENT}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
+      <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2.4s" fill="freeze"/>
+    </polyline>
     <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${ACCENT}"/>
   `;
 }
@@ -172,6 +174,9 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" wi
     ${Array.from({ length: 16 }, (_, i) => `<line x1="${i * 60 + 28}" y1="45" x2="${i * 60 + 28}" y2="214"/>`).join('\n    ')}
     ${Array.from({ length: 5 }, (_, i) => `<line x1="28" y1="${i * 42 + 46}" x2="932" y2="${i * 42 + 46}"/>`).join('\n    ')}
   </g>
+  <rect x="-320" y="45" width="240" height="169" fill="rgba(90,209,216,0.05)">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="1280 0" dur="9s" repeatCount="indefinite"/>
+  </rect>
 
   <rect x="1" y="1" width="958" height="44" rx="16" fill="${BAR}"/>
   <rect x="1" y="29" width="958" height="16" fill="${BAR}"/>
@@ -180,7 +185,9 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" wi
   <circle cx="48" cy="23" r="6" fill="#febc2e"/>
   <circle cx="70" cy="23" r="6" fill="#28c840"/>
   <text x="96" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="13">abdullahsaami@github: ~/live-telemetry</text>
-  <circle cx="843" cy="19" r="4" fill="${POSITIVE}"/>
+  <circle cx="843" cy="19" r="4" fill="${POSITIVE}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
   <text x="858" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="12">LIVE · ${esc(shortDate)}</text>
 
   <g font-family="${MONO}">
