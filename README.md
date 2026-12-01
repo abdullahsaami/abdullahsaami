@@ -102,15 +102,9 @@
 <details open>
   <summary><code>GitHub stats</code></summary>
   <p align="center">
-    <img height="165" src="https://github-readme-stats-five-sigma-99.vercel.app/api?username=abdullahsaami&show_icons=true&theme=tokyonight&title_color=5ad1d8&icon_color=5ad1d8&hide_border=true&bg_color=00000000&count_private=true" alt="GitHub stats" />
-    <img height="165" src="https://github-readme-stats-five-sigma-99.vercel.app/api/top-langs/?username=abdullahsaami&layout=compact&theme=tokyonight&title_color=5ad1d8&icon_color=5ad1d8&hide_border=true&bg_color=00000000&langs_count=8" alt="Top languages" />
+    <img width="100%" src="https://github-readme-activity-graph-gold-gamma.vercel.app/graph?username=abdullahsaami&bg_color=00000000&color=5ad1d8&line=5ad1d8&point=c9d1d9&area=true&hide_border=true&days=30" alt="Contribution graph" />
   </p>
-  <p align="center">
-    <img width="100%" src="https://github-readme-activity-graph-gold-gamma.vercel.app/graph?username=abdullahsaami&bg_color=00000000&color=5ad1d8&line=5ad1d8&point=c9d1d9&area=true&hide_border=true" alt="Contribution graph" />
-  </p>
-  <p align="center">
-    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev quote" />
-  </p>
+  <p align="center"><code>Live contribution graph — updates on every view.</code></p>
 </details>
 
 <details open>
