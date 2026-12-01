@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-telemetry
+  cancel-in-progress: false
+
 jobs:
   refresh:
     if: github.actor != 'github-actions[bot]'
@@ -33,5 +37,6 @@ jobs:
           git add assets/banner.svg assets/stats.svg assets/heatmap.svg
           if ! git diff --cached --quiet; then
             git commit -m "Refresh live profile telemetry"
+            git pull --rebase origin main
             git push
           fi
