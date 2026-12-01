@@ -167,15 +167,15 @@ function sparkline(points, width, height, x, y) {
 
 const recent = days.slice(-35).map((day) => day.contributionCount);
 
-const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Live GitHub telemetry banner for Abdullah Saami">
-  <rect x="0.5" y="0.5" width="959" height="319" rx="16" fill="${BG}" stroke="${STROKE}"/>
+const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Live GitHub telemetry banner for Abdullah Saami">
+  <rect x="0.5" y="0.5" width="959" height="219" rx="16" fill="${BG}" stroke="${STROKE}"/>
   <g font-weight="700">
 
   <g stroke="rgba(238,240,245,0.04)" stroke-width="1">
-    ${Array.from({ length: 16 }, (_, i) => `<line x1="${i * 60 + 28}" y1="45" x2="${i * 60 + 28}" y2="224"/>`).join('\n    ')}
-    ${Array.from({ length: 5 }, (_, i) => `<line x1="28" y1="${i * 44 + 46}" x2="932" y2="${i * 44 + 46}"/>`).join('\n    ')}
+    ${Array.from({ length: 16 }, (_, i) => `<line x1="${i * 60 + 28}" y1="45" x2="${i * 60 + 28}" y2="176"/>`).join('\n    ')}
+    ${Array.from({ length: 4 }, (_, i) => `<line x1="28" y1="${i * 43 + 46}" x2="932" y2="${i * 43 + 46}"/>`).join('\n    ')}
   </g>
-  <rect x="-320" y="45" width="240" height="179" fill="rgba(90,209,216,0.05)">
+  <rect x="-320" y="45" width="240" height="131" fill="rgba(90,209,216,0.05)">
     <animateTransform attributeName="transform" type="translate" from="0 0" to="1280 0" dur="9s" repeatCount="indefinite"/>
   </rect>
 
@@ -185,11 +185,7 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" wi
   <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
   <circle cx="48" cy="23" r="6" fill="#febc2e"/>
   <circle cx="70" cy="23" r="6" fill="#28c840"/>
-  <text x="96" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="13">abdullahsaami@github: ~/live-telemetry</text>
-  <circle cx="790" cy="19" r="4" fill="${POSITIVE}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="805" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="12">LIVE · ${esc(shortDate)}</text>
+  <text x="96" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="13">abdullahsaami@github: ~/profile</text>
 
   <g font-family="${MONO}">
     <text x="30" y="92" fill="${ACCENT}" font-size="16">$ whoami</text>
@@ -203,16 +199,7 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" wi
     <text x="150" y="198" fill="${TEXT3}" font-size="14">contribution telemetry · refreshed automatically</text>
   </g>
 
-  <rect x="30" y="205" width="900" height="95" rx="12" fill="#0f1929" stroke="${STROKE}"/>
-  <text x="50" y="228" fill="${TEXT3}" font-family="${MONO}" font-size="12">CONTRIBUTION SIGNAL / 35D</text>
-  ${sparkline(recent, 860, 50, 50, 238)}
-  <text x="50" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(total))} total</text>
-  <text x="170" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(current))}d streak</text>
-  <text x="290" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(repos.length))} repos</text>
-  <text x="400" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(privateCount)} private</text>
-  <text x="530" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(activeDays))} active days</text>
-  <text x="690" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(data.followers.totalCount))} followers</text>
-  <text x="820" y="295" fill="${ACCENT}" font-family="${MONO}" font-size="11">updated ${esc(stamp)}</text>
+
 
 
   </g>
