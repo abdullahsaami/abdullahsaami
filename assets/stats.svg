@@ -12,7 +12,7 @@
   <line x1="767" y1="41" x2="767" y2="169" stroke="rgba(238,240,245,0.05)"/>
   
   <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
-    <text x="77" y="94" fill="#5ad1d8" font-size="29" font-weight="500">675</text>
+    <text x="77" y="94" fill="#5ad1d8" font-size="29" font-weight="500">679</text>
     <text x="77" y="121" fill="#a3a9b8" font-size="12">contributions</text>
     <text x="77" y="145" fill="#7a8296" font-size="10">active 55d</text>
   </g>
