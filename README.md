@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&pause=1200&color=5ad1d8&center=true&vCenter=true&width=900&height=44&lines=Independent+Developer+%7C+Aspiring+Director+of+Operations;Workflow+Execution+%26+Process+Optimization;Behavioral+Data+Science+%7C+AI-Assisted+Full+Stack+Developer;Operations+%26+Project+Management+%7C+Data+Science+%26+Behavioral+Research" alt="Typing headline" />
+</p>
+
+<p align="center">
   <a href="https://github.com/abdullahsaami"><img src="https://img.shields.io/badge/GitHub-abdullahsaami-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: abdullahsaami" /></a>
   <a href="https://saami.relybal.com"><img src="https://img.shields.io/badge/Web-saami.relybal.com-0EA5E9?style=for-the-badge&logo=globe&logoColor=white" alt="Website: saami.relybal.com" /></a>
   <a href="https://www.linkedin.com/in/abdullahsaami"><img src="https://img.shields.io/badge/LinkedIn-abdullahsaami-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn: abdullahsaami" /></a>
