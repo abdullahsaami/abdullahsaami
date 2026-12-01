@@ -191,14 +191,15 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" wi
   <circle cx="48" cy="23" r="6" fill="#febc2e"/>
   <circle cx="70" cy="23" r="6" fill="#28c840"/>
   <text x="96" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="13">abdullahsaami@github: ~/live-telemetry</text>
-  <circle cx="843" cy="19" r="4" fill="${POSITIVE}">
+  <circle cx="790" cy="19" r="4" fill="${POSITIVE}">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="858" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="12">LIVE · ${esc(shortDate)}</text>
+  <text x="805" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="12">LIVE · ${esc(shortDate)}</text>
 
   <g font-family="${MONO}">
     <text x="30" y="92" fill="${ACCENT}" font-size="16">$ whoami</text>
     <text x="150" y="94" fill="${TEXT}" font-size="28" font-weight="500">${esc(data.name ?? LOGIN)}</text>
+    <line x1="150" y1="100" x2="430" y2="100" stroke="${ACCENT}" stroke-width="1" opacity="0.35"/>
     <text x="30" y="130" fill="${ACCENT}" font-size="16">$ role</text>
     <text x="150" y="130" fill="${TEXT2}" font-size="16">Aspiring Director of Operations · AI-assisted Full Stack Developer</text>
     <text x="30" y="164" fill="${ACCENT}" font-size="16">$ locate</text>
