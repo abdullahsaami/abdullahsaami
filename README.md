@@ -18,35 +18,35 @@
 </div>
 
 <details open>
-  <summary>About</summary>
-  <p align="center">
-    Abdullah Saami<br />
-    Aspiring Director of Operations<br />
-    Workflow execution and process optimisation<br />
-    Behavioral data science, behavioral psychology and research<br />
-    AI-assisted full stack developer
-  </p>
-  <p align="center">
-    Area of interest: operations and project management,<br />
-    AI-assisted development, operations and management,<br />
-    data science and behavioral research
-  </p>
-  <p align="center">
-    B.E. CSE (Data Science) student · India<br />
-    Independent developer · Co-founder and Operations Director, VoltEdge Innovation Community
-  </p>
+  <summary><code>About</code></summary>
+  <pre><code>Abdullah Saami
+Aspiring Director of Operations
+Workflow execution and process optimization
+Behavioral data science, behavioral psychology and research
+AI-assisted full stack developer
+
+Area of interest:
+  operations and project management
+  AI-assisted development
+  operations and management
+  data science and behavioral research
+
+B.E. CSE (Data Science) student
+India
+Independent developer
+Co-founder and Operations Director, VoltEdge Innovation Community</code></pre>
 </details>
 
 <details open>
-  <summary>Activity</summary>
+  <summary><code>Activity</code></summary>
   <p align="center">
     <img src="assets/heatmap.svg" alt="Live contribution heatmap" width="100%" />
   </p>
-  <p align="center">Contributions, streaks, active days and private repositories refresh automatically.</p>
+  <p align="center"><code>Contributions, streaks, active days and private repositories refresh automatically.</code></p>
 </details>
 
 <details open>
-  <summary>Toolkit</summary>
+  <summary><code>Toolkit</code></summary>
   <p align="center">
     <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
     <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
@@ -62,13 +62,13 @@
 </details>
 
 <details open>
-  <summary>Experience</summary>
+  <summary><code>Experience</code></summary>
   <table width="100%" align="center">
     <tr>
       <td align="center" width="80"><a href="https://github.com/RELYBAL-HUB"><img src="https://github.com/RELYBAL-HUB.png?size=104" width="52" alt="RELYBAL HUB logo" /></a></td>
       <td align="center">
-        <strong>Independent developer</strong><br />
-        RELYBAL HUB<br />
+        <code>Independent developer</code><br />
+        <code>RELYBAL HUB</code><br />
         <a href="https://github.com/RELYBAL-HUB"><img src="https://img.shields.io/badge/GitHub-RELYBAL--HUB-181717?style=flat-square&logo=github&logoColor=white" alt="RELYBAL HUB on GitHub" /></a>
         <a href="https://relybal.com"><img src="https://img.shields.io/badge/Web-relybal.com-0EA5E9?style=flat-square&logo=globe&logoColor=white" alt="relybal.com" /></a>
         <a href="https://www.linkedin.com/company/relybal"><img src="https://img.shields.io/badge/LinkedIn-RELYBAL-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="RELYBAL on LinkedIn" /></a>
@@ -77,8 +77,8 @@
     <tr>
       <td align="center" width="80"><a href="https://github.com/VoltEdge-Innovation-Community"><img src="https://github.com/VoltEdge-Innovation-Community.png?size=104" width="52" alt="VoltEdge Innovation Community logo" /></a></td>
       <td align="center">
-        <strong>Co-founder and Operations Director</strong><br />
-        VoltEdge Innovation Community<br />
+        <code>Co-founder and Operations Director</code><br />
+        <code>VoltEdge Innovation Community</code><br />
         <a href="https://github.com/VoltEdge-Innovation-Community"><img src="https://img.shields.io/badge/GitHub-VoltEdge-181717?style=flat-square&logo=github&logoColor=white" alt="VoltEdge on GitHub" /></a>
         <a href="https://www.linkedin.com/company/voltedgeic"><img src="https://img.shields.io/badge/LinkedIn-VoltEdgeIC-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="VoltEdgeIC on LinkedIn" /></a>
       </td>
@@ -87,7 +87,7 @@
 </details>
 
 <details open>
-  <summary>Contact</summary>
+  <summary><code>Contact</code></summary>
   <p align="center">
     <a href="https://saami.relybal.com"><img src="https://img.shields.io/badge/Web-saami.relybal.com-0EA5E9?style=for-the-badge&logo=globe&logoColor=white" alt="Website" /></a>
     <a href="https://www.linkedin.com/in/abdullahsaami"><img src="https://img.shields.io/badge/LinkedIn-abdullahsaami-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
