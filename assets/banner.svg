@@ -54,22 +54,22 @@
   <rect x="690" y="62" width="240" height="126" rx="12" fill="#0f1929" stroke="#223049"/>
   <text x="710" y="86" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">CONTRIBUTION SIGNAL / 35D</text>
   
-    <polygon points="710,152 710.0,152.0 715.9,152.0 721.8,152.0 727.6,141.3 733.5,142.7 739.4,129.3 745.3,152.0 751.2,152.0 757.1,152.0 762.9,152.0 768.8,149.3 774.7,128.0 780.6,105.3 786.5,140.0 792.4,152.0 798.2,150.7 804.1,152.0 810.0,149.3 815.9,152.0 821.8,152.0 827.6,150.7 833.5,121.3 839.4,144.0 845.3,112.0 851.2,134.7 857.1,152.0 862.9,152.0 868.8,152.0 874.7,152.0 880.6,152.0 886.5,152.0 892.4,129.3 898.2,146.7 904.1,112.0 910.0,100.0 910.0,152" fill="rgba(90,209,216,0.08)"/>
-    <polyline points="710.0,152.0 715.9,152.0 721.8,152.0 727.6,141.3 733.5,142.7 739.4,129.3 745.3,152.0 751.2,152.0 757.1,152.0 762.9,152.0 768.8,149.3 774.7,128.0 780.6,105.3 786.5,140.0 792.4,152.0 798.2,150.7 804.1,152.0 810.0,149.3 815.9,152.0 821.8,152.0 827.6,150.7 833.5,121.3 839.4,144.0 845.3,112.0 851.2,134.7 857.1,152.0 862.9,152.0 868.8,152.0 874.7,152.0 880.6,152.0 886.5,152.0 892.4,129.3 898.2,146.7 904.1,112.0 910.0,100.0" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
+    <polygon points="710,152 710.0,152.0 715.9,152.0 721.8,152.0 727.6,141.6 733.5,142.9 739.4,129.9 745.3,152.0 751.2,152.0 757.1,152.0 762.9,152.0 768.8,149.4 774.7,128.6 780.6,106.5 786.5,140.3 792.4,152.0 798.2,150.7 804.1,152.0 810.0,149.4 815.9,152.0 821.8,152.0 827.6,150.7 833.5,122.1 839.4,144.2 845.3,113.0 851.2,135.1 857.1,152.0 862.9,152.0 868.8,152.0 874.7,152.0 880.6,152.0 886.5,152.0 892.4,129.9 898.2,146.8 904.1,113.0 910.0,100.0 910.0,152" fill="rgba(90,209,216,0.08)"/>
+    <polyline points="710.0,152.0 715.9,152.0 721.8,152.0 727.6,141.6 733.5,142.9 739.4,129.9 745.3,152.0 751.2,152.0 757.1,152.0 762.9,152.0 768.8,149.4 774.7,128.6 780.6,106.5 786.5,140.3 792.4,152.0 798.2,150.7 804.1,152.0 810.0,149.4 815.9,152.0 821.8,152.0 827.6,150.7 833.5,122.1 839.4,144.2 845.3,113.0 851.2,135.1 857.1,152.0 862.9,152.0 868.8,152.0 874.7,152.0 880.6,152.0 886.5,152.0 892.4,129.9 898.2,146.8 904.1,113.0 910.0,100.0" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
       <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2.4s" fill="freeze"/>
     </polyline>
     <circle cx="910.0" cy="100.0" r="3.5" fill="#5ad1d8"/>
   
-  <text x="710" y="176" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">645 total</text>
+  <text x="710" y="176" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">646 total</text>
   <text x="790" y="176" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">4d streak</text>
   <text x="866" y="176" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">8 repos</text>
 
   <line x1="30" y1="200.5" x2="930" y2="200.5" stroke="#223049"/>
-  <text x="30" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">commits 645</text>
+  <text x="30" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">commits 646</text>
   <text x="150" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">active 55d</text>
   <text x="270" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">public 8</text>
   <text x="388" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">private 13</text>
-  <text x="510" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">stars 2</text>
+  <text x="510" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">stars 3</text>
   <text x="620" y="226" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">followers 1</text>
   <text x="760" y="226" fill="#5ad1d8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">updated 2026-12-01</text>
 </svg>
