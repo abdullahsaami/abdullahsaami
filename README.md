@@ -28,10 +28,10 @@
   </p>
   <p align="center">
     <code>Area of interest:</code><br />
-    <code>operations and project management</code><br />
+    <code>Operations and project management</code><br />
     <code>AI-assisted development</code><br />
-    <code>operations and management</code><br />
-    <code>data science and behavioral research</code>
+    <code>Operations and management</code><br />
+    <code>Data science and behavioral research</code>
   </p>
   <p align="center">
     <code>B.E. CSE (Data Science) student</code><br />

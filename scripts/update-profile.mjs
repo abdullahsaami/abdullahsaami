@@ -167,13 +167,8 @@ function sparkline(points, width, height, x, y) {
 
 const recent = days.slice(-35).map((day) => day.contributionCount);
 
-const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="Live GitHub telemetry banner for Abdullah Saami">
-  <rect x="0.5" y="0.5" width="959" height="299" rx="16" fill="${BG}" stroke="${STROKE}"/>
-  <style>
-    @media (max-width: 600px) {
-      text { font-size: 1.5em; }
-    }
-  </style>
+const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Live GitHub telemetry banner for Abdullah Saami">
+  <rect x="0.5" y="0.5" width="959" height="319" rx="16" fill="${BG}" stroke="${STROKE}"/>
   <g font-weight="700">
 
   <g stroke="rgba(238,240,245,0.04)" stroke-width="1">
@@ -208,21 +203,18 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" wi
     <text x="150" y="198" fill="${TEXT3}" font-size="14">contribution telemetry · refreshed automatically</text>
   </g>
 
-  <rect x="690" y="62" width="240" height="126" rx="12" fill="#0f1929" stroke="${STROKE}"/>
-  <text x="710" y="86" fill="${TEXT3}" font-family="${MONO}" font-size="11">CONTRIBUTION SIGNAL / 35D</text>
-  ${sparkline(recent, 200, 52, 710, 100)}
-  <text x="710" y="176" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(total))} total</text>
-  <text x="790" y="176" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(current))}d streak</text>
-  <text x="866" y="176" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(repos.length))} repos</text>
+  <rect x="30" y="205" width="900" height="95" rx="12" fill="#0f1929" stroke="${STROKE}"/>
+  <text x="50" y="228" fill="${TEXT3}" font-family="${MONO}" font-size="12">CONTRIBUTION SIGNAL / 35D</text>
+  ${sparkline(recent, 860, 50, 50, 238)}
+  <text x="50" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(total))} total</text>
+  <text x="170" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(current))}d streak</text>
+  <text x="290" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(repos.length))} repos</text>
+  <text x="400" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(privateCount)} private</text>
+  <text x="530" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(activeDays))} active days</text>
+  <text x="690" y="295" fill="${TEXT3}" font-family="${MONO}" font-size="11">${esc(String(data.followers.totalCount))} followers</text>
+  <text x="820" y="295" fill="${ACCENT}" font-family="${MONO}" font-size="11">updated ${esc(stamp)}</text>
 
-  <line x1="30" y1="230.5" x2="930" y2="230.5" stroke="${STROKE}"/>
-  <text x="30" y="256" fill="${TEXT3}" font-family="${MONO}" font-size="14">commits ${esc(String(total))}</text>
-  <text x="150" y="256" fill="${TEXT3}" font-family="${MONO}" font-size="14">active ${esc(String(activeDays))}d</text>
-  <text x="270" y="256" fill="${TEXT3}" font-family="${MONO}" font-size="14">public ${esc(String(repos.length))}</text>
-  <text x="388" y="256" fill="${TEXT3}" font-family="${MONO}" font-size="14">private ${esc(privateCount)}</text>
-  <text x="510" y="256" fill="${TEXT3}" font-family="${MONO}" font-size="14">stars ${esc(String(stars))}</text>
-  <text x="620" y="256" fill="${TEXT3}" font-family="${MONO}" font-size="14">followers ${esc(String(data.followers.totalCount))}</text>
-  <text x="760" y="256" fill="${ACCENT}" font-family="${MONO}" font-size="14">updated ${esc(stamp)}</text>
+
   </g>
 </svg>
 `;
