@@ -2,22 +2,22 @@
 
 <div align="center">
 
-<img src="assets/banner.svg" alt="Abdullah Saami - terminal style profile banner" width="900" />
+<img src="assets/banner.svg" alt="Live GitHub telemetry banner for Abdullah Saami" width="960" />
 
 <br>
 
+<a href="https://saami.relybal.com"><img src="https://img.shields.io/badge/Web-saami.relybal.com-0EA5E9?style=for-the-badge&logo=globe&logoColor=white" alt="Website: saami.relybal.com" /></a>
+<a href="https://www.linkedin.com/in/abdullahsaami"><img src="https://img.shields.io/badge/LinkedIn-abdullahsaami-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn: abdullahsaami" /></a>
 <a href="https://github.com/abdullahsaami"><img src="https://img.shields.io/badge/GitHub-abdullahsaami-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: abdullahsaami" /></a>
-<a href="https://relybal.com"><img src="https://img.shields.io/badge/Web-relybal.com-0EA5E9?style=for-the-badge&logo=globe&logoColor=white" alt="Website: relybal.com" /></a>
-<a href="https://github.com/abdullahsaami/RELYBAL"><img src="https://img.shields.io/badge/RELYBAL-Contributor-39D98A?style=for-the-badge&logo=github&logoColor=white" alt="RELYBAL contributor" /></a>
 <img src="https://img.shields.io/badge/Location-India-FBBF24?style=for-the-badge" alt="Location: India" />
 
 <br><br>
 
-<img src="https://streak-stats.demolab.com/?user=abdullahsaami&theme=tokyonight&hide_border=true" alt="Contribution streak - 634 total contributions, 4 day current streak, 6 day longest streak" />
+<img src="https://streak-stats.demolab.com/?user=abdullahsaami&theme=tokyonight&hide_border=true" alt="Live contribution streak" />
 
 <br><br>
 
-<img src="assets/stats.svg" alt="GitHub statistics dashboard" width="900" />
+<img src="assets/stats.svg" alt="Live GitHub statistics dashboard" width="920" />
 
 </div>
 
@@ -27,14 +27,14 @@
 
 ```text
 $ whoami
-Abdullah Saami  |  B.E. CSE (Data Science) student  |  India
+Abdullah Saami  |  Independent developer  |  India
 
-I build things for the web and contribute to RELYBAL.
-I like turning half-formed ideas into software people can actually use.
+I build for the web and turn messy workflows into tools people can use.
+Co-founder and Operations Director at VoltEdge Innovation Community.
 Learning something at every point.
 ```
 
-> **Right now:** shipping small web products, getting sharper with TypeScript & Python, and learning in public.
+> The banner, dashboard and heatmap on this page are **live telemetry** — a scheduled workflow refreshes them from the GitHub API every six hours and on every push.
 
 ---
 
@@ -42,13 +42,11 @@ Learning something at every point.
 
 <div align="center">
 
-<img src="assets/heatmap.svg" alt="Contribution heatmap for the last 12 months" width="900" />
+<img src="assets/heatmap.svg" alt="Live contribution heatmap" width="900" />
 
-<sub>634 contributions across 55 active days in the last 12 months · current streak 4 days · longest streak 6 days</sub>
+<sub>Live contribution signal — total, streak and active days update automatically.</sub>
 
 </div>
-
-The streak card above is live; the heatmap and dashboard are a snapshot from 2026-12-01.
 
 ---
 
@@ -70,33 +68,37 @@ The streak card above is live; the heatmap and dashboard are a snapshot from 202
   <img src="https://img.shields.io/badge/-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 </p>
 
-Language mix by bytes in my own repositories (forks excluded):
-
-| Language | Share | |
-| :--- | ---: | :--- |
-| TypeScript | 81% | `████████████████████████████████░░░░` |
-| HTML | 10% | `████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
-| JavaScript | 6% | `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
-| CSS | 3% | `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
-
 ---
 
-## ~/work
+## ~/roles
 
-```text
-$ ls -1 projects/
-RELYBAL/        My-Projects/    pcontroller/
-ROOM-FOLIO/     CONTACT-FORM/   RELYBAL-APPS/
-```
+<div align="center">
 
-| Project | What it is | Built with |
-| :--- | :--- | :--- |
-| [**RELYBAL**](https://github.com/abdullahsaami/RELYBAL) | The product org I contribute to | Organization |
-| [**My-Projects**](https://github.com/abdullahsaami/My-Projects) | Home for web designs, apps and experiments | TypeScript |
-| [**pcontroller**](https://github.com/abdullahsaami/pcontroller) | A React + TypeScript app with Vite and Tailwind | React, TS, Vite |
-| [**ROOM-FOLIO**](https://github.com/abdullahsaami/ROOM-FOLIO) | An interactive web portfolio experiment | JavaScript, CSS |
-| [**CONTACT-FORM**](https://github.com/abdullahsaami/CONTACT-FORM) | A minimal, no-nonsense contact form | HTML |
-| [**RELYBAL-APPS**](https://github.com/abdullahsaami/RELYBAL-APPS) | Apps published by RELYBAL | Android |
+<table>
+  <tr>
+    <td align="center" width="120">
+      <a href="https://github.com/RELYBAL-HUB"><img src="https://github.com/RELYBAL-HUB.png?size=80" width="64" alt="RELYBAL HUB logo" /></a>
+    </td>
+    <td>
+      <strong>Independent developer</strong><br />
+      <a href="https://github.com/RELYBAL-HUB">RELYBAL HUB</a> ·
+      <a href="https://relybal.com">relybal.com</a> ·
+      <a href="https://www.linkedin.com/company/relybal">RELYBAL on LinkedIn</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="120">
+      <a href="https://github.com/VoltEdge-Innovation-Community"><img src="https://github.com/VoltEdge-Innovation-Community.png?size=80" width="64" alt="VoltEdge Innovation Community logo" /></a>
+    </td>
+    <td>
+      <strong>Co-founder &amp; Operations Director</strong><br />
+      <a href="https://github.com/VoltEdge-Innovation-Community">VoltEdge Innovation Community</a> ·
+      <a href="https://www.linkedin.com/company/voltedgeic">VoltEdgeIC on LinkedIn</a>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
@@ -114,10 +116,10 @@ good at    : showing up and finishing what I start
 
 ## ~/contact
 
-- **GitHub** · [@abdullahsaami](https://github.com/abdullahsaami)
-- **Website** · [relybal.com](https://relybal.com)
+- **Web** · [saami.relybal.com](https://saami.relybal.com)
+- **LinkedIn** · [abdullahsaami](https://www.linkedin.com/in/abdullahsaami)
+- **GitHub** · [abdullahsaami](https://github.com/abdullahsaami)
 - **Email** · [getsaami@gmail.com](mailto:getsaami@gmail.com)
-- **Apps** · [RELYBAL on Google Play](https://play.google.com/store/apps/developer?id=RELYBAL)
 
 <div align="center">
 
