@@ -194,7 +194,7 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" wi
     <text x="30" y="88" fill="${ACCENT}" font-size="14">$ whoami</text>
     <text x="150" y="90" fill="${TEXT}" font-size="24" font-weight="500">${esc(data.name ?? LOGIN)}</text>
     <text x="30" y="120" fill="${ACCENT}" font-size="14">$ role</text>
-    <text x="150" y="120" fill="${TEXT2}" font-size="14">Independent developer · Co-founder &amp; Operations Director</text>
+    <text x="150" y="120" fill="${TEXT2}" font-size="14">Aspiring Director of Operations · AI-assisted Full Stack Developer</text>
     <text x="30" y="148" fill="${ACCENT}" font-size="14">$ locate</text>
     <text x="150" y="148" fill="${TEXT2}" font-size="14">${esc(data.location ?? 'India')} · building on the web</text>
     <text x="30" y="176" fill="${ACCENT}" font-size="14">$ signal</text>
