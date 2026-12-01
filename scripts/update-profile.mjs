@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+const TOKEN = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 if (!TOKEN) {
   console.error('GITHUB_TOKEN is required');
   process.exit(1);
@@ -68,6 +68,17 @@ const query = `
 `;
 
 const data = (await graphql(query, { login: LOGIN })).user;
+
+let privateCount = '—';
+try {
+  const privateData = await graphql(
+    `query($login: String!) { user(login: $login) { privateRepos: repositories(first: 1, privacy: PRIVATE, ownerAffiliations: [OWNER]) { totalCount } } }`,
+    { login: LOGIN }
+  );
+  privateCount = String(privateData.user.privateRepos.totalCount);
+} catch {
+  // A repository-scoped token cannot see private repos outside this repo.
+}
 const days = data.contributionsCollection.contributionCalendar.weeks.flatMap(
   (week) => week.contributionDays
 );
@@ -192,11 +203,12 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" wi
 
   <line x1="30" y1="200.5" x2="930" y2="200.5" stroke="${STROKE}"/>
   <text x="30" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">commits ${esc(String(total))}</text>
-  <text x="170" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">active days ${esc(String(activeDays))}</text>
-  <text x="334" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">longest ${esc(String(longest))}d</text>
-  <text x="474" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">stars ${esc(String(stars))}</text>
-  <text x="600" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">followers ${esc(String(data.followers.totalCount))}</text>
-  <text x="776" y="226" fill="${ACCENT}" font-family="${MONO}" font-size="12">updated ${esc(stamp)}</text>
+  <text x="150" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">active ${esc(String(activeDays))}d</text>
+  <text x="270" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">public ${esc(String(repos.length))}</text>
+  <text x="388" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">private ${esc(privateCount)}</text>
+  <text x="510" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">stars ${esc(String(stars))}</text>
+  <text x="620" y="226" fill="${TEXT3}" font-family="${MONO}" font-size="12">followers ${esc(String(data.followers.totalCount))}</text>
+  <text x="760" y="226" fill="${ACCENT}" font-family="${MONO}" font-size="12">updated ${esc(stamp)}</text>
 </svg>
 `;
 
@@ -245,10 +257,10 @@ const heatmap = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" w
 const statsCells = [
   [String(total), 'contributions', `active ${activeDays}d`],
   [String(repos.length), 'public repos', `${originals.length} built / ${forks} fork`],
+  [privateCount, 'private repos', 'account wide'],
   [String(stars), 'stars earned', `across ${repos.filter((r) => r.stargazerCount > 0).length} repos`],
   [String(current), 'day streak', 'live'],
-  [String(longest), 'longest streak', 'this year'],
-  [String(data.followers.totalCount), 'followers', `following ${data.following.totalCount}`],
+  [String(longest), 'longest streak', `${activeDays} active days`],
 ];
 const centers = [77, 230, 383, 537, 690, 843];
 const accents = [ACCENT, '#5ad1d8', '#d9a441', '#4cc38a', '#a3a9b8', TEXT];
