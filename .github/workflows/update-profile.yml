@@ -32,12 +32,18 @@ jobs:
         run: node scripts/update-profile.mjs
 
       - name: Commit refreshed assets
+        env:
+          GIT_EDITOR: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/banner.svg assets/stats.svg assets/heatmap.svg
           if ! git diff --cached --quiet; then
             git commit -m "Refresh live profile telemetry"
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              git checkout --ours assets/banner.svg assets/stats.svg assets/heatmap.svg
+              git add assets/banner.svg assets/stats.svg assets/heatmap.svg
+              git rebase --continue
+            fi
             git push
           fi
