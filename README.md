@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Live telemetry banner for Abdullah Saami" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=transparent&fontColor=5ad1d8&fontSize=48&height=90&width=900&text=Abdullah%20Saami&font=JetBrains+Mono" alt="Abdullah Saami" />
 </p>
 
 <p align="center">
@@ -11,6 +11,10 @@
   <a href="https://saami.relybal.com"><img src="https://img.shields.io/badge/Web-saami.relybal.com-0EA5E9?style=for-the-badge&logo=globe&logoColor=white" alt="Website: saami.relybal.com" /></a>
   <a href="https://www.linkedin.com/in/abdullahsaami"><img src="https://img.shields.io/badge/LinkedIn-abdullahsaami-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn: abdullahsaami" /></a>
   <img src="https://img.shields.io/badge/Location-India-FBBF24?style=for-the-badge" alt="Location: India" />
+</p>
+
+<p align="center">
+  <img src="assets/banner.svg" alt="Live telemetry banner for Abdullah Saami" width="100%" />
 </p>
 
 <div align="center">
@@ -93,6 +97,20 @@
       </td>
     </tr>
   </table>
+</details>
+
+<details open>
+  <summary><code>GitHub stats</code></summary>
+  <p align="center">
+    <img height="165" src="https://github-readme-stats-five-sigma-99.vercel.app/api?username=abdullahsaami&show_icons=true&theme=tokyonight&title_color=5ad1d8&icon_color=5ad1d8&hide_border=true&bg_color=00000000&count_private=true" alt="GitHub stats" />
+    <img height="165" src="https://github-readme-stats-five-sigma-99.vercel.app/api/top-langs/?username=abdullahsaami&layout=compact&theme=tokyonight&title_color=5ad1d8&icon_color=5ad1d8&hide_border=true&bg_color=00000000&langs_count=8" alt="Top languages" />
+  </p>
+  <p align="center">
+    <img width="100%" src="https://github-readme-activity-graph-gold-gamma.vercel.app/graph?username=abdullahsaami&bg_color=00000000&color=5ad1d8&line=5ad1d8&point=c9d1d9&area=true&hide_border=true" alt="Contribution graph" />
+  </p>
+  <p align="center">
+    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev quote" />
+  </p>
 </details>
 
 <details open>
