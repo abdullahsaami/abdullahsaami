@@ -22,6 +22,8 @@
   <p align="center">
     <code>Abdullah Saami</code><br />
     <code>Independent developer</code><br />
+    <code>Co-founder and Operations Director</code><br />
+    <code>VoltEdge Innovation Community</code><br />
     <code>Aspiring Director of Operations</code><br />
     <code>Workflow execution and process optimization</code><br />
     <code>Behavioral data science, behavioral psychology and research</code><br />
@@ -36,8 +38,7 @@
   </p>
   <p align="center">
     <code>B.E. CSE (Data Science) student</code><br />
-    <code>India</code><br />
-    <code>Co-founder and Operations Director, VoltEdge Innovation Community</code>
+    <code>India</code>
   </p>
 </details>
 
