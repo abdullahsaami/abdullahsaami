@@ -19,22 +19,26 @@
 
 <details open>
   <summary><code>About</code></summary>
-  <pre><code>Abdullah Saami
-Aspiring Director of Operations
-Workflow execution and process optimization
-Behavioral data science, behavioral psychology and research
-AI-assisted full stack developer
-
-Area of interest:
-  operations and project management
-  AI-assisted development
-  operations and management
-  data science and behavioral research
-
-B.E. CSE (Data Science) student
-India
-Independent developer
-Co-founder and Operations Director, VoltEdge Innovation Community</code></pre>
+  <p align="center">
+    <code>Abdullah Saami</code><br />
+    <code>Aspiring Director of Operations</code><br />
+    <code>Workflow execution and process optimization</code><br />
+    <code>Behavioral data science, behavioral psychology and research</code><br />
+    <code>AI-assisted full stack developer</code>
+  </p>
+  <p align="center">
+    <code>Area of interest:</code><br />
+    <code>operations and project management</code><br />
+    <code>AI-assisted development</code><br />
+    <code>operations and management</code><br />
+    <code>data science and behavioral research</code>
+  </p>
+  <p align="center">
+    <code>B.E. CSE (Data Science) student</code><br />
+    <code>India</code><br />
+    <code>Independent developer</code><br />
+    <code>Co-founder and Operations Director, VoltEdge Innovation Community</code>
+  </p>
 </details>
 
 <details open>
