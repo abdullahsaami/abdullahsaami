@@ -102,9 +102,16 @@
 <details open>
   <summary><code>GitHub stats</code></summary>
   <p align="center">
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=abdullahsaami&theme=github_dark" alt="Live GitHub stats" />
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=abdullahsaami&theme=github_dark" alt="Top languages by repo" />
+  </p>
+  <p align="center">
     <img width="100%" src="https://github-readme-activity-graph-gold-gamma.vercel.app/graph?username=abdullahsaami&bg_color=00000000&color=5ad1d8&line=5ad1d8&point=c9d1d9&area=true&hide_border=true&days=30" alt="Contribution graph" />
   </p>
-  <p align="center"><code>Live contribution graph — updates on every view.</code></p>
+  <p align="center">
+    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev quote" />
+  </p>
+  <p align="center"><code>Live stats, languages and contribution graph — updates on every view.</code></p>
 </details>
 
 <details open>
