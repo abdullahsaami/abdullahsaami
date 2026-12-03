@@ -4,7 +4,7 @@
   <rect x="1" y="26" width="918" height="14" fill="#111c2e"/>
   <line x1="1" y1="40.5" x2="919" y2="40.5" stroke="#223049"/>
   <text x="24" y="26" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">~/stats --live</text>
-  <text x="896" y="26" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-02</text>
+  <text x="896" y="26" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-03</text>
   <line x1="153" y1="41" x2="153" y2="169" stroke="rgba(238,240,245,0.05)"/>
   <line x1="307" y1="41" x2="307" y2="169" stroke="rgba(238,240,245,0.05)"/>
   <line x1="460" y1="41" x2="460" y2="169" stroke="rgba(238,240,245,0.05)"/>
