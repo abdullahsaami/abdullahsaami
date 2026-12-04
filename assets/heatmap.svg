@@ -390,6 +390,7 @@
   <rect x="838" y="97" width="12" height="12" rx="3" fill="#151d2b"/>
   <rect x="838" y="112" width="12" height="12" rx="3" fill="#151d2b"/>
   <rect x="838" y="127" width="12" height="12" rx="3" fill="#3fb950"/>
+  <rect x="838" y="142" width="12" height="12" rx="3" fill="#151d2b"/>
   <g font-family="Consolas, 'SFMono-Regular', monospace" font-size="10" fill="#7a8296">
     <text x="690" y="170">Less</text>
     <rect x="730" y="161" width="11" height="11" rx="3" fill="#151d2b"/>
