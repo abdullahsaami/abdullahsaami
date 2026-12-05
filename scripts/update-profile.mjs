@@ -58,6 +58,12 @@ const query = `
         }
       }
       contributionsCollection {
+        totalCommitContributions
+        totalIssueContributions
+        totalPullRequestContributions
+        totalPullRequestReviewContributions
+        totalRepositoryContributions
+        restrictedContributionsCount
         contributionCalendar {
           totalContributions
           weeks { contributionDays { date contributionCount } }
@@ -79,13 +85,13 @@ try {
 } catch {
   // A repository-scoped token cannot see private repos outside this repo.
 }
-const days = data.contributionsCollection.contributionCalendar.weeks.flatMap(
-  (week) => week.contributionDays
-);
-const total = data.contributionsCollection.contributionCalendar.totalContributions;
+
+const calendar = data.contributionsCollection.contributionCalendar;
+const days = calendar.weeks.flatMap((week) => week.contributionDays);
+const total = calendar.totalContributions;
+const cc = data.contributionsCollection;
 
 let longest = 0;
-let current = 0;
 let run = 0;
 for (const day of days) {
   if (day.contributionCount > 0) {
@@ -95,19 +101,24 @@ for (const day of days) {
     run = 0;
   }
 }
-current = run;
 
-// The calendar ends on the current Saturday, so walk forward from the last
-// active day to avoid counting trailing empty days as a broken streak.
-const reversed = [...days].reverse();
-const firstActive = reversed.find((day) => day.contributionCount > 0);
-const today = new Date();
-const daysSinceActive = firstActive
-  ? Math.floor((today.getTime() - new Date(`${firstActive.date}T00:00:00Z`).getTime()) / 86400000)
-  : 999;
-if (daysSinceActive > 1) current = 0;
+// Today can still be empty while the streak is alive, so ignore a zero-count
+// today before counting backwards.
+const todayKey = new Date().toISOString().slice(0, 10);
+const streakDays = [...days];
+if (streakDays.at(-1)?.date === todayKey && streakDays.at(-1)?.contributionCount === 0) {
+  streakDays.pop();
+}
+let current = 0;
+for (let index = streakDays.length - 1; index >= 0; index -= 1) {
+  if (streakDays[index].contributionCount > 0) current += 1;
+  else break;
+}
 
 const activeDays = days.filter((day) => day.contributionCount > 0).length;
+const last30 = days.slice(-30);
+const last30Total = last30.reduce((sum, day) => sum + day.contributionCount, 0);
+const last7Total = days.slice(-7).reduce((sum, day) => sum + day.contributionCount, 0);
 const repos = data.publicRepos.nodes;
 const forks = repos.filter((repo) => repo.isFork).length;
 const originals = repos.filter((repo) => !repo.isFork);
@@ -119,6 +130,7 @@ for (const repo of originals) {
     const name = edge.node.name;
     const entry = languageMap.get(name) ?? { size: 0, color: edge.node.color };
     entry.size += edge.size;
+    if (!entry.color && edge.node.color) entry.color = edge.node.color;
     languageMap.set(name, entry);
   }
 }
@@ -129,154 +141,334 @@ const languages = [...languageMap.entries()]
 const languageTotal = languages.reduce((sum, lang) => sum + lang.size, 0) || 1;
 
 const stamp = new Date().toISOString().slice(0, 10);
-const shortDate = new Date().toLocaleDateString('en-US', {
-  month: 'short',
-  day: '2-digit',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
 
 const MONO = "Consolas, 'SFMono-Regular', monospace";
-const BG = '#0b1220';
-const BAR = '#111c2e';
-const STROKE = '#223049';
-const TEXT = '#eef0f5';
-const TEXT2 = '#a3a9b8';
-const TEXT3 = '#7a8296';
-const ACCENT = '#5ad1d8';
-const POSITIVE = '#4cc38a';
+const C = {
+  bg: '#0b1220',
+  bar: '#111c2e',
+  stroke: '#223049',
+  grid: 'rgba(238,240,245,0.05)',
+  text: '#eef0f5',
+  text2: '#a3a9b8',
+  text3: '#7a8296',
+  accent: '#5ad1d8',
+  green: '#4cc38a',
+  gold: '#d9a441',
+  purple: '#a78bfa',
+  pink: '#f472b6',
+};
 
-function sparkline(points, width, height, x, y) {
-  const max = Math.max(1, ...points);
-  const step = width / Math.max(1, points.length - 1);
-  const coords = points.map((value, index) => {
-    const px = x + index * step;
-    const py = y + height - (value / max) * height;
-    return `${px.toFixed(1)},${py.toFixed(1)}`;
-  });
-  const area = `${x},${y + height} ${coords.join(' ')} ${(x + width).toFixed(1)},${y + height}`;
-  const last = coords[coords.length - 1]?.split(',') ?? [`${x}`, `${y + height}`];
-  return `
-    <polygon points="${area}" fill="rgba(90,209,216,0.08)"/>
-    <polyline points="${coords.join(' ')}" fill="none" stroke="${ACCENT}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
-      <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2.4s" fill="freeze"/>
-    </polyline>
-    <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${ACCENT}"/>
-  `;
+function svg(w, h, aria, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(aria)}">
+  <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="14" fill="${C.bg}" stroke="${C.stroke}"/>
+${body}
+</svg>
+`;
 }
 
-const recent = days.slice(-35).map((day) => day.contributionCount);
+function terminalBar(w, title, meta = '') {
+  const metaText = meta
+    ? `<text x="${w - 24}" y="28" text-anchor="end" fill="${C.text3}" font-family="${MONO}" font-size="11">${esc(meta)}</text>`
+    : '';
+  return `  <rect x="1" y="1" width="${w - 2}" height="44" rx="14" fill="${C.bar}"/>
+  <rect x="1" y="29" width="${w - 2}" height="16" fill="${C.bar}"/>
+  <line x1="1" y1="45.5" x2="${w - 1}" y2="45.5" stroke="${C.stroke}"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="${C.text3}" font-family="${MONO}" font-size="13">${esc(title)}</text>
+  ${metaText}`;
+}
 
-const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Live GitHub telemetry banner for Abdullah Saami">
-  <rect x="0.5" y="0.5" width="959" height="219" rx="16" fill="${BG}" stroke="${STROKE}"/>
-  <g font-weight="700">
+// ---------------------------------------------------------------- title
+function titleSvg(mobile) {
+  if (mobile) {
+    return svg(440, 168, 'Abdullah Saami', `  <g font-family="${MONO}" text-anchor="middle">
+    <text x="220" y="54" fill="${C.accent}" font-size="26" font-weight="700">Abdullah Saami</text>
+    <text x="220" y="84" fill="${C.text2}" font-size="12">Independent Developer</text>
+    <text x="220" y="104" fill="${C.text2}" font-size="12">Aspiring Director of Operations</text>
+    <text x="220" y="130" fill="${C.text3}" font-size="11">B.E. CSE (Data Science) · India</text>
+    <line x1="150" y1="146" x2="290" y2="146" stroke="${C.accent}" stroke-width="1" opacity="0.4"/>
+  </g>`);
+  }
+  return svg(960, 150, 'Abdullah Saami', `  <g font-family="${MONO}" text-anchor="middle">
+    <text x="480" y="58" fill="${C.accent}" font-size="44" font-weight="700">Abdullah Saami</text>
+    <text x="480" y="92" fill="${C.text2}" font-size="16">Independent Developer · Aspiring Director of Operations</text>
+    <text x="480" y="118" fill="${C.text3}" font-size="13">B.E. CSE (Data Science) · India</text>
+    <line x1="380" y1="134" x2="580" y2="134" stroke="${C.accent}" stroke-width="1" opacity="0.4"/>
+  </g>`);
+}
 
-  <g stroke="rgba(238,240,245,0.04)" stroke-width="1">
+// --------------------------------------------------------------- banner
+function bannerSvg(mobile) {
+  const signal = `${total} contributions · ${current}d streak · ${repos.length} repos · ${stars} stars`;
+  if (mobile) {
+    return svg(440, 300, 'Live telemetry banner for Abdullah Saami', `  ${terminalBar(440, 'abdullahsaami@github')}
+  <g font-family="${MONO}">
+    <text x="20" y="76" fill="${C.accent}" font-size="13">$ whoami</text>
+    <text x="20" y="98" fill="${C.text}" font-size="20" font-weight="500">Abdullah Saami</text>
+    <text x="20" y="126" fill="${C.accent}" font-size="13">$ role</text>
+    <text x="20" y="146" fill="${C.text2}" font-size="12">Aspiring Director of Operations</text>
+    <text x="20" y="164" fill="${C.text2}" font-size="12">AI-assisted Full Stack Developer</text>
+    <text x="20" y="192" fill="${C.accent}" font-size="13">$ locate</text>
+    <text x="20" y="212" fill="${C.text2}" font-size="12">${esc(data.location ?? 'India')} · building on the web</text>
+    <text x="20" y="240" fill="${C.accent}" font-size="13">$ signal</text>
+    <text x="20" y="260" fill="${C.text3}" font-size="11">${esc(`${total} contributions · ${current}d streak`)}</text>
+    <text x="20" y="278" fill="${C.text3}" font-size="11">${esc(`${repos.length} repos · ${stars} stars · refreshed daily`)}</text>
+  </g>`);
+  }
+  return svg(960, 220, 'Live telemetry banner for Abdullah Saami', `  <g stroke="${C.grid}" stroke-width="1">
     ${Array.from({ length: 16 }, (_, i) => `<line x1="${i * 60 + 28}" y1="45" x2="${i * 60 + 28}" y2="176"/>`).join('\n    ')}
     ${Array.from({ length: 4 }, (_, i) => `<line x1="28" y1="${i * 43 + 46}" x2="932" y2="${i * 43 + 46}"/>`).join('\n    ')}
   </g>
   <rect x="-320" y="45" width="240" height="131" fill="rgba(90,209,216,0.05)">
     <animateTransform attributeName="transform" type="translate" from="0 0" to="1280 0" dur="9s" repeatCount="indefinite"/>
   </rect>
-
-  <rect x="1" y="1" width="958" height="44" rx="16" fill="${BAR}"/>
-  <rect x="1" y="29" width="958" height="16" fill="${BAR}"/>
-  <line x1="1" y1="45.5" x2="959" y2="45.5" stroke="${STROKE}"/>
-  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
-  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
-  <circle cx="70" cy="23" r="6" fill="#28c840"/>
-  <text x="96" y="28" fill="${TEXT3}" font-family="${MONO}" font-size="13">abdullahsaami@github: ~/profile</text>
-
+  ${terminalBar(960, 'abdullahsaami@github: ~/profile')}
   <g font-family="${MONO}">
-    <text x="30" y="92" fill="${ACCENT}" font-size="16">$ whoami</text>
-    <text x="150" y="94" fill="${TEXT}" font-size="28" font-weight="500">${esc(data.name ?? LOGIN)}</text>
-    <line x1="150" y1="100" x2="430" y2="100" stroke="${ACCENT}" stroke-width="1" opacity="0.35"/>
-    <text x="30" y="130" fill="${ACCENT}" font-size="16">$ role</text>
-    <text x="150" y="130" fill="${TEXT2}" font-size="16">Aspiring Director of Operations · AI-assisted Full Stack Developer</text>
-    <text x="30" y="164" fill="${ACCENT}" font-size="16">$ locate</text>
-    <text x="150" y="164" fill="${TEXT2}" font-size="16">${esc(data.location ?? 'India')} · building on the web</text>
-    <text x="30" y="198" fill="${ACCENT}" font-size="16">$ signal</text>
-    <text x="150" y="198" fill="${TEXT3}" font-size="14">contribution telemetry · refreshed automatically</text>
-  </g>
-
-
-
-
-  </g>
-</svg>
-`;
-
-const cells = [];
-const x0 = 58;
-const y0 = 52;
-const pitch = 15;
-const weeks = data.contributionsCollection.contributionCalendar.weeks;
-let previousMonth = -1;
-for (let w = 0; w < weeks.length; w += 1) {
-  const weekDays = weeks[w].contributionDays;
-  const first = new Date(`${weekDays[0].date}T00:00:00Z`);
-  if (first.getUTCMonth() !== previousMonth) {
-    previousMonth = first.getUTCMonth();
-    cells.push(`<text x="${x0 + w * pitch}" y="44" fill="${TEXT3}" font-family="${MONO}" font-size="10">${first.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })}</text>`);
-  }
-  for (let r = 0; r < weekDays.length; r += 1) {
-    const count = weekDays[r].contributionCount;
-    const color = count === 0 ? '#151d2b'
-      : count <= 1 ? '#1c3a2c'
-      : count <= 2 ? '#1f5c3a'
-      : count <= 3 ? '#238636'
-      : '#3fb950';
-    cells.push(`<rect x="${x0 + w * pitch}" y="${y0 + r * pitch}" width="12" height="12" rx="3" fill="${color}"/>`);
-  }
+    <text x="30" y="92" fill="${C.accent}" font-size="16">$ whoami</text>
+    <text x="150" y="94" fill="${C.text}" font-size="28" font-weight="500">${esc(data.name ?? LOGIN)}</text>
+    <line x1="150" y1="100" x2="430" y2="100" stroke="${C.accent}" stroke-width="1" opacity="0.35"/>
+    <text x="30" y="130" fill="${C.accent}" font-size="16">$ role</text>
+    <text x="150" y="130" fill="${C.text2}" font-size="16">Aspiring Director of Operations · AI-assisted Full Stack Developer</text>
+    <text x="30" y="164" fill="${C.accent}" font-size="16">$ locate</text>
+    <text x="150" y="164" fill="${C.text2}" font-size="16">${esc(data.location ?? 'India')} · building on the web</text>
+    <text x="30" y="198" fill="${C.accent}" font-size="16">$ signal</text>
+    <text x="150" y="198" fill="${C.text3}" font-size="13">${esc(signal)}</text>
+  </g>`);
 }
-const legend = ['#151d2b', '#1c3a2c', '#1f5c3a', '#238636', '#3fb950'];
-const heatmap = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" role="img" aria-label="Live contribution heatmap for Abdullah Saami">
-  <rect x="0.5" y="0.5" width="899" height="179" rx="14" fill="${BG}" stroke="${STROKE}"/>
-  <text x="20" y="24" fill="${TEXT2}" font-family="${MONO}" font-size="11">~/contributions --heatmap --live</text>
-  <text x="880" y="24" text-anchor="end" fill="${TEXT3}" font-family="${MONO}" font-size="10">${esc(String(total))} contributions · ${esc(stamp)}</text>
-  <g fill="${TEXT3}" font-family="${MONO}" font-size="9">
-    <text x="20" y="77">Mon</text>
-    <text x="20" y="107">Wed</text>
-    <text x="20" y="137">Fri</text>
+
+// ---------------------------------------------------------------- stats
+const statCells = [
+  [String(total), 'contributions', `active ${activeDays}d`, C.accent],
+  [String(repos.length), 'public repos', `${originals.length} built / ${forks} fork`, C.accent],
+  [privateCount, 'private repos', 'account wide', C.gold],
+  [String(stars), 'stars earned', `across ${repos.filter((r) => r.stargazerCount > 0).length} repos`, C.green],
+  [`${current}d`, 'day streak', 'live', C.accent],
+  [`${longest}d`, 'longest streak', `${activeDays} active days`, C.text],
+  [String(cc.totalCommitContributions), 'commits · 1y', 'public activity', C.text2],
+  [String(cc.totalPullRequestContributions), 'pull requests · 1y', 'opened', C.purple],
+];
+
+function statsSvg(mobile) {
+  if (mobile) {
+    const cells = statCells.map(([value, label, sub, color], index) => {
+      const col = index % 2;
+      const row = Math.floor(index / 2);
+      const x = col === 0 ? 110 : 330;
+      const y = 92 + row * 104;
+      return `    <g text-anchor="middle" font-family="${MONO}">
+      <text x="${x}" y="${y}" fill="${color}" font-size="34" font-weight="500">${esc(value)}</text>
+      <text x="${x}" y="${y + 23}" fill="${C.text2}" font-size="14">${esc(label)}</text>
+      <text x="${x}" y="${y + 40}" fill="${C.text3}" font-size="11">${esc(sub)}</text>
+    </g>`;
+    });
+    return svg(440, 470, 'Live GitHub statistics for Abdullah Saami', `  ${terminalBar(440, '~/stats')}
+  <line x1="220" y1="46" x2="220" y2="470" stroke="${C.grid}"/>
+${[150, 254, 358].map((y) => `  <line x1="20" y1="${y}" x2="420" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
+${cells.join('\n')}`);
+  }
+  const cells = statCells.map(([value, label, sub, color], index) => {
+    const col = index % 4;
+    const row = Math.floor(index / 4);
+    const x = 115 + col * 230;
+    const y = 105 + row * 105;
+    return `    <g text-anchor="middle" font-family="${MONO}">
+      <text x="${x}" y="${y}" fill="${color}" font-size="36" font-weight="500">${esc(value)}</text>
+      <text x="${x}" y="${y + 25}" fill="${C.text2}" font-size="13">${esc(label)}</text>
+      <text x="${x}" y="${y + 44}" fill="${C.text3}" font-size="10">${esc(sub)}</text>
+    </g>`;
+  });
+  return svg(920, 270, 'Live GitHub statistics for Abdullah Saami', `  ${terminalBar(920, '~/stats --live', `refreshed ${stamp}`)}
+${[230, 460, 690].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="270" stroke="${C.grid}"/>`).join('\n')}
+  <line x1="20" y1="165" x2="900" y2="165" stroke="${C.grid}"/>
+${cells.join('\n')}`);
+}
+
+// --------------------------------------------------------------- streak
+function streakSvg(mobile) {
+  const cells = [
+    [`${current}d`, 'current streak', 'live', C.accent],
+    [`${longest}d`, 'longest streak', 'record', C.gold],
+    [String(total), 'contributions', 'all time', C.green],
+  ];
+  if (mobile) {
+    return svg(440, 180, 'Live contribution streak', `  ${terminalBar(440, '~/streak')}
+  ${cells.map(([value, label, sub, color], index) => {
+    const centers = [73, 220, 367];
+    return `<g text-anchor="middle" font-family="${MONO}">
+    <text x="${centers[index]}" y="98" fill="${color}" font-size="32" font-weight="500">${esc(value)}</text>
+    <text x="${centers[index]}" y="124" fill="${C.text2}" font-size="11">${esc(label)}</text>
+    <text x="${centers[index]}" y="143" fill="${C.text3}" font-size="9">${esc(sub)}</text>
+  </g>`;
+  }).join('\n  ')}`);
+  }
+  return svg(920, 170, 'Live contribution streak', `  ${terminalBar(920, '~/streak --live', `last 7 days: ${last7Total}`)}
+${[307, 613].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="170" stroke="${C.grid}"/>`).join('\n')}
+  ${cells.map(([value, label, sub, color], index) => {
+    const centers = [153, 460, 767];
+    return `<g text-anchor="middle" font-family="${MONO}">
+    <text x="${centers[index]}" y="104" fill="${color}" font-size="40" font-weight="500">${esc(value)}</text>
+    <text x="${centers[index]}" y="133" fill="${C.text2}" font-size="13">${esc(label)}</text>
+    <text x="${centers[index]}" y="154" fill="${C.text3}" font-size="10">${esc(sub)}</text>
+  </g>`;
+  }).join('\n  ')}`);
+}
+
+// ---------------------------------------------------------------- graph
+function niceMax(value) {
+  if (value <= 3) return 3;
+  const power = Math.pow(10, Math.floor(Math.log10(value)));
+  const normalized = value / power;
+  const step = normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10;
+  return step * power;
+}
+
+function graphSvg(mobile) {
+  const counts = last30.map((day) => day.contributionCount);
+  const max = niceMax(Math.max(1, ...counts));
+  const w = mobile ? 440 : 920;
+  const h = mobile ? 250 : 250;
+  const x0 = mobile ? 42 : 58;
+  const x1 = w - 26;
+  const yT = mobile ? 78 : 82;
+  const yB = mobile ? 194 : 196;
+  const px = (index) => x0 + (index / Math.max(1, counts.length - 1)) * (x1 - x0);
+  const py = (value) => yB - (value / max) * (yB - yT);
+  const points = counts.map((value, index) => `${px(index).toFixed(1)},${py(value).toFixed(1)}`).join(' ');
+  const area = `${x0},${yB} ${points} ${x1},${yB}`;
+  const avg = counts.reduce((sum, value) => sum + value, 0) / Math.max(1, counts.length);
+  const gridLines = [0, 1, 2, 3].map((step) => {
+    const value = (max / 3) * step;
+    const y = py(value);
+    return `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="${C.grid}"/>
+    <text x="${x0 - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${C.text3}" font-family="${MONO}" font-size="${mobile ? 9 : 10}">${Math.round(value)}</text>`;
+  });
+  const every = mobile ? 7 : 5;
+  const lastIndex = counts.length - 1;
+  const xLabels = last30.map((day, index) => {
+    const isLast = index === lastIndex;
+    const showLast = isLast && index % every >= Math.ceil(every / 2);
+    if (index % every !== 0 && !showLast) return '';
+    const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: '2-digit', timeZone: 'UTC' });
+    return `<text x="${px(index).toFixed(1)}" y="${yB + 20}" text-anchor="middle" fill="${C.text3}" font-family="${MONO}" font-size="${mobile ? 9 : 10}">${esc(date)}</text>`;
+  }).join('\n    ');
+  const dots = counts.map((value, index) => (value > 0
+    ? `<circle cx="${px(index).toFixed(1)}" cy="${py(value).toFixed(1)}" r="${mobile ? 2 : 2.5}" fill="${C.accent}"/>`
+    : '')).join('');
+  return svg(w, h, 'Live 30-day contribution graph for Abdullah Saami', `  ${terminalBar(w, '~/contributions --graph', mobile ? '' : `${last30Total} in 30d · avg ${avg.toFixed(1)}`)}
+  ${gridLines.join('\n  ')}
+  <polygon points="${area}" fill="rgba(90,209,216,0.10)"/>
+  <line x1="${x0}" y1="${py(avg).toFixed(1)}" x2="${x1}" y2="${py(avg).toFixed(1)}" stroke="${C.gold}" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <polyline points="${points}" fill="none" stroke="${C.accent}" stroke-width="${mobile ? 2 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>
+  ${dots}
+  ${xLabels}
+  ${mobile ? `<text x="20" y="${h - 12}" fill="${C.text3}" font-family="${MONO}" font-size="10">${esc(`${last30Total} contributions · last 30 days`)}</text>` : ''}`);
+}
+
+// -------------------------------------------------------------- heatmap
+function heatColor(count) {
+  if (count === 0) return '#151d2b';
+  if (count <= 2) return '#1c3a2c';
+  if (count <= 5) return '#1f5c3a';
+  if (count <= 10) return '#238636';
+  return '#3fb950';
+}
+
+function heatmapSvg(mobile) {
+  const weeks = calendar.weeks;
+  const shown = mobile ? weeks.slice(-20) : weeks;
+  const w = mobile ? 440 : 900;
+  const h = mobile ? 210 : 190;
+  const x0 = mobile ? 42 : 58;
+  const y0 = mobile ? 58 : 60;
+  const pitch = mobile ? 18 : 15;
+  const size = mobile ? 14 : 12;
+  const cells = [];
+  let previousMonth = -1;
+  for (let index = 0; index < shown.length; index += 1) {
+    const weekDays = shown[index].contributionDays;
+    const first = new Date(`${weekDays[0].date}T00:00:00Z`);
+    if (first.getUTCMonth() !== previousMonth) {
+      previousMonth = first.getUTCMonth();
+      if (!mobile || index % 4 === 0) {
+        cells.push(`<text x="${x0 + index * pitch}" y="${y0 - 10}" fill="${C.text3}" font-family="${MONO}" font-size="${mobile ? 9 : 10}">${first.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })}</text>`);
+      }
+    }
+    for (let row = 0; row < weekDays.length; row += 1) {
+      const count = weekDays[row].contributionCount;
+      cells.push(`<rect x="${x0 + index * pitch}" y="${y0 + row * pitch}" width="${size}" height="${size}" rx="3" fill="${heatColor(count)}"/>`);
+    }
+  }
+  const legend = ['#151d2b', '#1c3a2c', '#1f5c3a', '#238636', '#3fb950'];
+  const legendY = h - 14;
+  return svg(w, h, 'Live contribution heatmap for Abdullah Saami', `  <text x="20" y="24" fill="${C.text2}" font-family="${MONO}" font-size="${mobile ? 11 : 11}">~/contributions --heatmap</text>
+  <text x="${w - 20}" y="24" text-anchor="end" fill="${C.text3}" font-family="${MONO}" font-size="${mobile ? 9 : 10}">${esc(String(total))} this year · ${esc(stamp)}</text>
+  <g fill="${C.text3}" font-family="${MONO}" font-size="${mobile ? 8 : 9}">
+    <text x="${mobile ? 18 : 20}" y="${y0 + pitch + 10}">Mon</text>
+    <text x="${mobile ? 18 : 20}" y="${y0 + pitch * 3 + 10}">Wed</text>
+    <text x="${mobile ? 18 : 20}" y="${y0 + pitch * 5 + 10}">Fri</text>
   </g>
   ${cells.join('\n  ')}
-  <g font-family="${MONO}" font-size="10" fill="${TEXT3}">
-    <text x="690" y="170">Less</text>
-    ${legend.map((color, index) => `<rect x="${730 + index * 18}" y="161" width="11" height="11" rx="3" fill="${color}"/>`).join('\n    ')}
-    <text x="828" y="170">More</text>
-  </g>
-</svg>
-`;
+  <g font-family="${MONO}" font-size="${mobile ? 9 : 10}" fill="${C.text3}">
+    <text x="${w - 196}" y="${legendY}">Less</text>
+    ${legend.map((color, index) => `<rect x="${w - 160 + index * 17}" y="${legendY - 10}" width="11" height="11" rx="3" fill="${color}"/>`).join('\n    ')}
+    <text x="${w - 60}" y="${legendY}">More</text>
+  </g>`);
+}
 
-const statsCells = [
-  [String(total), 'contributions', `active ${activeDays}d`],
-  [String(repos.length), 'public repos', `${originals.length} built / ${forks} fork`],
-  [privateCount, 'private repos', 'account wide'],
-  [String(stars), 'stars earned', `across ${repos.filter((r) => r.stargazerCount > 0).length} repos`],
-  [String(current), 'day streak', 'live'],
-  [String(longest), 'longest streak', `${activeDays} active days`],
-];
-const centers = [77, 230, 383, 537, 690, 843];
-const accents = [ACCENT, '#5ad1d8', '#d9a441', '#4cc38a', '#a3a9b8', TEXT];
-const stats = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 170" width="920" height="170" role="img" aria-label="Live GitHub statistics for Abdullah Saami">
-  <rect x="0.5" y="0.5" width="919" height="169" rx="14" fill="${BG}" stroke="${STROKE}"/>
-  <rect x="1" y="1" width="918" height="39" rx="14" fill="${BAR}"/>
-  <rect x="1" y="26" width="918" height="14" fill="${BAR}"/>
-  <line x1="1" y1="40.5" x2="919" y2="40.5" stroke="${STROKE}"/>
-  <text x="24" y="26" fill="${TEXT2}" font-family="${MONO}" font-size="12">~/stats --live</text>
-  <text x="896" y="26" text-anchor="end" fill="${TEXT3}" font-family="${MONO}" font-size="11">refreshed ${esc(stamp)}</text>
-  ${[153, 307, 460, 613, 767].map((x) => `<line x1="${x}" y1="41" x2="${x}" y2="169" stroke="rgba(238,240,245,0.05)"/>`).join('\n  ')}
-  ${statsCells.map(([value, label, sub], index) => `
-  <g text-anchor="middle" font-family="${MONO}">
-    <text x="${centers[index]}" y="94" fill="${accents[index]}" font-size="29" font-weight="500">${esc(value)}</text>
-    <text x="${centers[index]}" y="121" fill="${TEXT2}" font-size="12">${esc(label)}</text>
-    <text x="${centers[index]}" y="145" fill="${TEXT3}" font-size="10">${esc(sub)}</text>
-  </g>`).join('')}
-</svg>
-`;
+// -------------------------------------------------------------- languages
+function langsSvg(mobile) {
+  const rows = languages.length
+    ? languages
+    : [{ name: 'No public language data', size: 1, color: C.text3 }];
+  if (mobile) {
+    return svg(440, 300, 'Top languages for Abdullah Saami', `  ${terminalBar(440, '~/languages')}
+  ${rows.map((lang, index) => {
+    const y = 84 + index * 42;
+    const pct = Math.round((lang.size / languageTotal) * 100);
+    const width = Math.max(4, (lang.size / languageTotal) * 396);
+    return `<g font-family="${MONO}">
+    <text x="20" y="${y}" fill="${C.text2}" font-size="13">${esc(lang.name)}</text>
+    <text x="420" y="${y}" text-anchor="end" fill="${C.text3}" font-size="12">${pct}%</text>
+    <rect x="20" y="${y + 8}" width="400" height="9" rx="4" fill="#151d2b"/>
+    <rect x="20" y="${y + 8}" width="${width.toFixed(1)}" height="9" rx="4" fill="${esc(lang.color || C.accent)}"/>
+  </g>`;
+  }).join('\n  ')}`);
+  }
+  return svg(920, 240, 'Top languages for Abdullah Saami', `  ${terminalBar(920, '~/languages --by-size', `${languages.length} languages`)}
+  ${rows.map((lang, index) => {
+    const y = 82 + index * 34;
+    const pct = Math.round((lang.size / languageTotal) * 100);
+    const width = Math.max(4, (lang.size / languageTotal) * 600);
+    return `<g font-family="${MONO}">
+    <text x="24" y="${y}" fill="${C.text2}" font-size="12">${esc(lang.name)}</text>
+    <rect x="170" y="${y - 10}" width="600" height="11" rx="4" fill="#151d2b"/>
+    <rect x="170" y="${y - 10}" width="${width.toFixed(1)}" height="11" rx="4" fill="${esc(lang.color || C.accent)}"/>
+    <text x="800" y="${y}" fill="${C.text3}" font-size="11">${pct}%</text>
+  </g>`;
+  }).join('\n  ')}`);
+}
 
-writeFileSync(join(ASSETS, 'banner.svg'), banner);
-writeFileSync(join(ASSETS, 'heatmap.svg'), heatmap);
-writeFileSync(join(ASSETS, 'stats.svg'), stats);
+const files = {
+  'title.svg': titleSvg(false),
+  'title-mobile.svg': titleSvg(true),
+  'banner.svg': bannerSvg(false),
+  'banner-mobile.svg': bannerSvg(true),
+  'stats.svg': statsSvg(false),
+  'stats-mobile.svg': statsSvg(true),
+  'streak.svg': streakSvg(false),
+  'streak-mobile.svg': streakSvg(true),
+  'graph.svg': graphSvg(false),
+  'graph-mobile.svg': graphSvg(true),
+  'heatmap.svg': heatmapSvg(false),
+  'heatmap-mobile.svg': heatmapSvg(true),
+  'langs.svg': langsSvg(false),
+  'langs-mobile.svg': langsSvg(true),
+};
 
-console.log(`Refreshed ${LOGIN} telemetry: ${total} contributions, ${current}d streak, ${repos.length} repos, ${stars} stars`);
+for (const [name, content] of Object.entries(files)) {
+  writeFileSync(join(ASSETS, name), content);
+}
+
+console.log(`Refreshed ${LOGIN} telemetry: ${total} contributions, ${current}d streak, ${repos.length} repos, ${stars} stars, ${files ? Object.keys(files).length : 0} assets`);

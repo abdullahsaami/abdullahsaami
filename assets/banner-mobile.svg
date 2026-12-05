@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" role="img" aria-label="Live telemetry banner for Abdullah Saami">
+  <rect x="0.5" y="0.5" width="439" height="299" rx="14" fill="#0b1220" stroke="#223049"/>
+    <rect x="1" y="1" width="438" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="438" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="439" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">abdullahsaami@github</text>
+  
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+    <text x="20" y="76" fill="#5ad1d8" font-size="13">$ whoami</text>
+    <text x="20" y="98" fill="#eef0f5" font-size="20" font-weight="500">Abdullah Saami</text>
+    <text x="20" y="126" fill="#5ad1d8" font-size="13">$ role</text>
+    <text x="20" y="146" fill="#a3a9b8" font-size="12">Aspiring Director of Operations</text>
+    <text x="20" y="164" fill="#a3a9b8" font-size="12">AI-assisted Full Stack Developer</text>
+    <text x="20" y="192" fill="#5ad1d8" font-size="13">$ locate</text>
+    <text x="20" y="212" fill="#a3a9b8" font-size="12">India · building on the web</text>
+    <text x="20" y="240" fill="#5ad1d8" font-size="13">$ signal</text>
+    <text x="20" y="260" fill="#7a8296" font-size="11">716 contributions · 0d streak</text>
+    <text x="20" y="278" fill="#7a8296" font-size="11">9 repos · 4 stars · refreshed daily</text>
+  </g>
+</svg>

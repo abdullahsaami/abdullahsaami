@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 168" width="440" height="168" role="img" aria-label="Abdullah Saami">
+  <rect x="0.5" y="0.5" width="439" height="167" rx="14" fill="#0b1220" stroke="#223049"/>
+  <g font-family="Consolas, 'SFMono-Regular', monospace" text-anchor="middle">
+    <text x="220" y="54" fill="#5ad1d8" font-size="26" font-weight="700">Abdullah Saami</text>
+    <text x="220" y="84" fill="#a3a9b8" font-size="12">Independent Developer</text>
+    <text x="220" y="104" fill="#a3a9b8" font-size="12">Aspiring Director of Operations</text>
+    <text x="220" y="130" fill="#7a8296" font-size="11">B.E. CSE (Data Science) · India</text>
+    <line x1="150" y1="146" x2="290" y2="146" stroke="#5ad1d8" stroke-width="1" opacity="0.4"/>
+  </g>
+</svg>

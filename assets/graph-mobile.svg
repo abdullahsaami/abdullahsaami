@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Live 30-day contribution graph for Abdullah Saami">
+  <rect x="0.5" y="0.5" width="439" height="249" rx="14" fill="#0b1220" stroke="#223049"/>
+    <rect x="1" y="1" width="438" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="438" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="439" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/contributions --graph</text>
+  
+  <line x1="42" y1="194.0" x2="414" y2="194.0" stroke="rgba(238,240,245,0.05)"/>
+    <text x="34" y="197.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">0</text>
+  <line x1="42" y1="155.3" x2="414" y2="155.3" stroke="rgba(238,240,245,0.05)"/>
+    <text x="34" y="158.3" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">67</text>
+  <line x1="42" y1="116.7" x2="414" y2="116.7" stroke="rgba(238,240,245,0.05)"/>
+    <text x="34" y="119.7" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">133</text>
+  <line x1="42" y1="78.0" x2="414" y2="78.0" stroke="rgba(238,240,245,0.05)"/>
+    <text x="34" y="81.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">200</text>
+  <polygon points="42,194 42.0,192.8 54.8,183.6 67.7,173.7 80.5,188.8 93.3,194.0 106.1,193.4 119.0,194.0 131.8,192.8 144.6,194.0 157.4,194.0 170.3,193.4 183.1,180.7 195.9,190.5 208.8,176.6 221.6,186.5 234.4,194.0 247.2,194.0 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,184.1 324.2,191.7 337.0,176.6 349.9,134.3 362.7,194.0 375.5,194.0 388.3,189.9 401.2,194.0 414.0,194.0 414,194" fill="rgba(90,209,216,0.10)"/>
+  <line x1="42" y1="188.2" x2="414" y2="188.2" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <polyline points="42.0,192.8 54.8,183.6 67.7,173.7 80.5,188.8 93.3,194.0 106.1,193.4 119.0,194.0 131.8,192.8 144.6,194.0 157.4,194.0 170.3,193.4 183.1,180.7 195.9,190.5 208.8,176.6 221.6,186.5 234.4,194.0 247.2,194.0 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,184.1 324.2,191.7 337.0,176.6 349.9,134.3 362.7,194.0 375.5,194.0 388.3,189.9 401.2,194.0 414.0,194.0" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42.0" cy="192.8" r="2" fill="#5ad1d8"/><circle cx="54.8" cy="183.6" r="2" fill="#5ad1d8"/><circle cx="67.7" cy="173.7" r="2" fill="#5ad1d8"/><circle cx="80.5" cy="188.8" r="2" fill="#5ad1d8"/><circle cx="106.1" cy="193.4" r="2" fill="#5ad1d8"/><circle cx="131.8" cy="192.8" r="2" fill="#5ad1d8"/><circle cx="170.3" cy="193.4" r="2" fill="#5ad1d8"/><circle cx="183.1" cy="180.7" r="2" fill="#5ad1d8"/><circle cx="195.9" cy="190.5" r="2" fill="#5ad1d8"/><circle cx="208.8" cy="176.6" r="2" fill="#5ad1d8"/><circle cx="221.6" cy="186.5" r="2" fill="#5ad1d8"/><circle cx="311.4" cy="184.1" r="2" fill="#5ad1d8"/><circle cx="324.2" cy="191.7" r="2" fill="#5ad1d8"/><circle cx="337.0" cy="176.6" r="2" fill="#5ad1d8"/><circle cx="349.9" cy="134.3" r="2" fill="#5ad1d8"/><circle cx="388.3" cy="189.9" r="2" fill="#5ad1d8"/>
+  <text x="42.0" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 07</text>
+    
+    
+    
+    
+    
+    
+    <text x="131.8" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 14</text>
+    
+    
+    
+    
+    
+    
+    <text x="221.6" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 21</text>
+    
+    
+    
+    
+    
+    
+    <text x="311.4" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 28</text>
+    
+    
+    
+    
+    
+    
+    <text x="401.2" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 05</text>
+    
+  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">301 contributions · last 30 days</text>
+</svg>

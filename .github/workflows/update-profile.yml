@@ -2,7 +2,7 @@ name: Refresh profile telemetry
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -37,12 +37,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/banner.svg assets/stats.svg assets/heatmap.svg
+          git add assets
           if ! git diff --cached --quiet; then
             git commit -m "Refresh live profile telemetry"
             if ! git pull --rebase origin main; then
-              git checkout --ours assets/banner.svg assets/stats.svg assets/heatmap.svg
-              git add assets/banner.svg assets/stats.svg assets/heatmap.svg
+              git checkout --ours assets
+              git add assets
               git rebase --continue
             fi
             git push

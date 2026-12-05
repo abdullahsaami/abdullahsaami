@@ -1,9 +1,8 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=transparent&fontColor=5ad1d8&fontSize=48&height=90&width=900&text=Abdullah%20Saami&font=JetBrains+Mono" alt="Abdullah Saami" />
-</p>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&pause=1200&color=5ad1d8&center=true&vCenter=true&width=900&height=44&lines=Independent+Developer+%7C+Aspiring+Director+of+Operations;Workflow+Execution+%26+Process+Optimization;Behavioral+Data+Science+%7C+AI-Assisted+Full+Stack+Developer;Operations+%26+Project+Management+%7C+Data+Science+%26+Behavioral+Research" alt="Typing headline" />
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/title-mobile.svg" />
+    <img src="assets/title.svg" width="100%" alt="Abdullah Saami" />
+  </picture>
 </p>
 
 <p align="center">
@@ -14,16 +13,46 @@
 </p>
 
 <p align="center">
-  <img src="assets/banner.svg" alt="Live telemetry banner for Abdullah Saami" width="100%" />
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/banner-mobile.svg" />
+    <img src="assets/banner.svg" width="100%" alt="Live telemetry banner for Abdullah Saami" />
+  </picture>
 </p>
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com/?user=abdullahsaami&theme=tokyonight&hide_border=true" alt="Live contribution streak" width="100%" />
-</div>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/stats-mobile.svg" />
+    <img src="assets/stats.svg" width="100%" alt="Live statistics including private repositories" />
+  </picture>
+</p>
 
-<div align="center">
-  <img src="assets/stats.svg" alt="Live statistics including private repositories" width="100%" />
-</div>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/streak-mobile.svg" />
+    <img src="assets/streak.svg" width="100%" alt="Live contribution streak" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/graph-mobile.svg" />
+    <img src="assets/graph.svg" width="100%" alt="Live 30-day contribution graph" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/heatmap-mobile.svg" />
+    <img src="assets/heatmap.svg" width="100%" alt="Live contribution heatmap" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/langs-mobile.svg" />
+    <img src="assets/langs.svg" width="100%" alt="Top languages" />
+  </picture>
+</p>
 
 <details open>
   <summary><code>About</code></summary>
@@ -47,30 +76,6 @@
   <p align="center">
     <code>B.E. CSE (Data Science) student</code><br />
     <code>India</code>
-  </p>
-</details>
-
-<details open>
-  <summary><code>Activity</code></summary>
-  <p align="center">
-    <img src="assets/heatmap.svg" alt="Live contribution heatmap" width="100%" />
-  </p>
-  <p align="center"><code>Contributions, streaks, active days and private repositories refresh automatically.</code></p>
-</details>
-
-<details open>
-  <summary><code>Toolkit</code></summary>
-  <p align="center">
-    <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-    <img src="https://img.shields.io/badge/-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-    <img src="https://img.shields.io/badge/-HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-    <img src="https://img.shields.io/badge/-CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-    <img src="https://img.shields.io/badge/-React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
-    <img src="https://img.shields.io/badge/-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/-TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/-Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-    <img src="https://img.shields.io/badge/-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   </p>
 </details>
 
@@ -100,18 +105,19 @@
 </details>
 
 <details open>
-  <summary><code>GitHub stats</code></summary>
+  <summary><code>Toolkit</code></summary>
   <p align="center">
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=abdullahsaami&theme=github_dark" alt="Live GitHub stats" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=abdullahsaami&theme=github_dark" alt="Top languages by repo" />
+    <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/-HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+    <img src="https://img.shields.io/badge/-CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+    <img src="https://img.shields.io/badge/-React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+    <img src="https://img.shields.io/badge/-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/-TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/-Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+    <img src="https://img.shields.io/badge/-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   </p>
-  <p align="center">
-    <img width="100%" src="https://github-readme-activity-graph-gold-gamma.vercel.app/graph?username=abdullahsaami&bg_color=00000000&color=5ad1d8&line=5ad1d8&point=c9d1d9&area=true&hide_border=true&days=30" alt="Contribution graph" />
-  </p>
-  <p align="center">
-    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev quote" />
-  </p>
-  <p align="center"><code>Live stats, languages and contribution graph — updates on every view.</code></p>
 </details>
 
 <details open>
