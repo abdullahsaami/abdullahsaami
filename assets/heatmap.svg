@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190" role="img" aria-label="Live contribution heatmap for Abdullah Saami">
   <rect x="0.5" y="0.5" width="899" height="189" rx="14" fill="#0b1220" stroke="#223049"/>
   <text x="20" y="24" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">~/contributions --heatmap</text>
-  <text x="880" y="24" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">716 this year · 2026-12-05</text>
+  <text x="880" y="24" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">717 this year · 2026-12-05</text>
   <g fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">
     <text x="20" y="85">Mon</text>
     <text x="20" y="115">Wed</text>
@@ -384,7 +384,7 @@
   <rect x="823" y="135" width="12" height="12" rx="3" fill="#238636"/>
   <rect x="823" y="150" width="12" height="12" rx="3" fill="#151d2b"/>
   <text x="838" y="50" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Dec</text>
-  <rect x="838" y="60" width="12" height="12" rx="3" fill="#151d2b"/>
+  <rect x="838" y="60" width="12" height="12" rx="3" fill="#1c3a2c"/>
   <g font-family="Consolas, 'SFMono-Regular', monospace" font-size="10" fill="#7a8296">
     <text x="704" y="176">Less</text>
     <rect x="740" y="166" width="11" height="11" rx="3" fill="#151d2b"/>
