@@ -7,7 +7,7 @@
   <circle cx="48" cy="23" r="6" fill="#febc2e"/>
   <circle cx="70" cy="23" r="6" fill="#28c840"/>
   <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/contributions --graph</text>
-  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">305 in 30d · avg 10.2</text>
+  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">270 in 30d · avg 9.0</text>
   <line x1="58" y1="196.0" x2="894" y2="196.0" stroke="rgba(238,240,245,0.05)"/>
     <text x="50" y="199.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">0</text>
   <line x1="58" y1="158.0" x2="894" y2="158.0" stroke="rgba(238,240,245,0.05)"/>
@@ -16,39 +16,39 @@
     <text x="50" y="123.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">133</text>
   <line x1="58" y1="82.0" x2="894" y2="82.0" stroke="rgba(238,240,245,0.05)"/>
     <text x="50" y="85.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">200</text>
-  <polygon points="58,196 58.0,176.1 86.8,190.9 115.7,196.0 144.5,195.4 173.3,196.0 202.1,194.9 231.0,196.0 259.8,196.0 288.6,195.4 317.4,182.9 346.3,192.6 375.1,178.9 403.9,188.6 432.8,196.0 461.6,196.0 490.4,196.0 519.2,196.0 548.1,196.0 576.9,196.0 605.7,186.3 634.6,193.7 663.4,178.9 692.2,137.3 721.0,196.0 749.9,196.0 778.7,192.0 807.5,196.0 836.3,182.3 865.2,196.0 894.0,196.0 894,196" fill="rgba(90,209,216,0.10)"/>
-  <line x1="58" y1="190.2" x2="894" y2="190.2" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
-  <polyline points="58.0,176.1 86.8,190.9 115.7,196.0 144.5,195.4 173.3,196.0 202.1,194.9 231.0,196.0 259.8,196.0 288.6,195.4 317.4,182.9 346.3,192.6 375.1,178.9 403.9,188.6 432.8,196.0 461.6,196.0 490.4,196.0 519.2,196.0 548.1,196.0 576.9,196.0 605.7,186.3 634.6,193.7 663.4,178.9 692.2,137.3 721.0,196.0 749.9,196.0 778.7,192.0 807.5,196.0 836.3,182.3 865.2,196.0 894.0,196.0" fill="none" stroke="#5ad1d8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="58.0" cy="176.1" r="2.5" fill="#5ad1d8"/><circle cx="86.8" cy="190.9" r="2.5" fill="#5ad1d8"/><circle cx="144.5" cy="195.4" r="2.5" fill="#5ad1d8"/><circle cx="202.1" cy="194.9" r="2.5" fill="#5ad1d8"/><circle cx="288.6" cy="195.4" r="2.5" fill="#5ad1d8"/><circle cx="317.4" cy="182.9" r="2.5" fill="#5ad1d8"/><circle cx="346.3" cy="192.6" r="2.5" fill="#5ad1d8"/><circle cx="375.1" cy="178.9" r="2.5" fill="#5ad1d8"/><circle cx="403.9" cy="188.6" r="2.5" fill="#5ad1d8"/><circle cx="605.7" cy="186.3" r="2.5" fill="#5ad1d8"/><circle cx="634.6" cy="193.7" r="2.5" fill="#5ad1d8"/><circle cx="663.4" cy="178.9" r="2.5" fill="#5ad1d8"/><circle cx="692.2" cy="137.3" r="2.5" fill="#5ad1d8"/><circle cx="778.7" cy="192.0" r="2.5" fill="#5ad1d8"/><circle cx="836.3" cy="182.3" r="2.5" fill="#5ad1d8"/>
-  <text x="58.0" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 09</text>
+  <polygon points="58,196 58.0,190.9 86.8,196.0 115.7,195.4 144.5,196.0 173.3,194.9 202.1,196.0 231.0,196.0 259.8,195.4 288.6,182.9 317.4,192.6 346.3,178.9 375.1,188.6 403.9,196.0 432.8,196.0 461.6,196.0 490.4,196.0 519.2,196.0 548.1,196.0 576.9,186.3 605.7,193.7 634.6,178.9 663.4,137.3 692.2,196.0 721.0,196.0 749.9,192.0 778.7,196.0 807.5,182.3 836.3,196.0 865.2,196.0 894.0,196.0 894,196" fill="rgba(90,209,216,0.10)"/>
+  <line x1="58" y1="190.9" x2="894" y2="190.9" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <polyline points="58.0,190.9 86.8,196.0 115.7,195.4 144.5,196.0 173.3,194.9 202.1,196.0 231.0,196.0 259.8,195.4 288.6,182.9 317.4,192.6 346.3,178.9 375.1,188.6 403.9,196.0 432.8,196.0 461.6,196.0 490.4,196.0 519.2,196.0 548.1,196.0 576.9,186.3 605.7,193.7 634.6,178.9 663.4,137.3 692.2,196.0 721.0,196.0 749.9,192.0 778.7,196.0 807.5,182.3 836.3,196.0 865.2,196.0 894.0,196.0" fill="none" stroke="#5ad1d8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="58.0" cy="190.9" r="2.5" fill="#5ad1d8"/><circle cx="115.7" cy="195.4" r="2.5" fill="#5ad1d8"/><circle cx="173.3" cy="194.9" r="2.5" fill="#5ad1d8"/><circle cx="259.8" cy="195.4" r="2.5" fill="#5ad1d8"/><circle cx="288.6" cy="182.9" r="2.5" fill="#5ad1d8"/><circle cx="317.4" cy="192.6" r="2.5" fill="#5ad1d8"/><circle cx="346.3" cy="178.9" r="2.5" fill="#5ad1d8"/><circle cx="375.1" cy="188.6" r="2.5" fill="#5ad1d8"/><circle cx="576.9" cy="186.3" r="2.5" fill="#5ad1d8"/><circle cx="605.7" cy="193.7" r="2.5" fill="#5ad1d8"/><circle cx="634.6" cy="178.9" r="2.5" fill="#5ad1d8"/><circle cx="663.4" cy="137.3" r="2.5" fill="#5ad1d8"/><circle cx="749.9" cy="192.0" r="2.5" fill="#5ad1d8"/><circle cx="807.5" cy="182.3" r="2.5" fill="#5ad1d8"/>
+  <text x="58.0" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 10</text>
     
     
     
     
-    <text x="202.1" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 14</text>
+    <text x="202.1" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 15</text>
     
     
     
     
-    <text x="346.3" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 19</text>
+    <text x="346.3" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 20</text>
     
     
     
     
-    <text x="490.4" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 24</text>
+    <text x="490.4" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 25</text>
     
     
     
     
-    <text x="634.6" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 29</text>
+    <text x="634.6" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov 30</text>
     
     
     
     
-    <text x="778.7" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Dec 04</text>
+    <text x="778.7" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Dec 05</text>
     
     
     
-    <text x="894.0" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Dec 08</text>
+    <text x="894.0" y="216" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Dec 09</text>
   
 </svg>
