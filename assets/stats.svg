@@ -7,7 +7,7 @@
   <circle cx="48" cy="23" r="6" fill="#febc2e"/>
   <circle cx="70" cy="23" r="6" fill="#28c840"/>
   <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/stats --live</text>
-  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-11</text>
+  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-12</text>
   <line x1="230" y1="46" x2="230" y2="270" stroke="rgba(238,240,245,0.05)"/>
   <line x1="460" y1="46" x2="460" y2="270" stroke="rgba(238,240,245,0.05)"/>
   <line x1="690" y1="46" x2="690" y2="270" stroke="rgba(238,240,245,0.05)"/>
