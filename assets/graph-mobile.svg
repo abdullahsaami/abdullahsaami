@@ -16,10 +16,10 @@
     <text x="34" y="119.7" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">133</text>
   <line x1="42" y1="78.0" x2="414" y2="78.0" stroke="rgba(238,240,245,0.05)"/>
     <text x="34" y="81.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">200</text>
-  <polygon points="42,194 42.0,194.0 54.8,194.0 67.7,194.0 80.5,194.0 93.3,184.1 106.1,191.7 119.0,176.6 131.8,134.3 144.6,194.0 157.4,194.0 170.3,189.9 183.1,194.0 195.9,180.1 208.8,194.0 221.6,194.0 234.4,194.0 247.2,194.0 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,194.0 324.2,194.0 337.0,194.0 349.9,189.4 362.7,194.0 375.5,194.0 388.3,194.0 401.2,194.0 414.0,194.0 414,194" fill="rgba(90,209,216,0.10)"/>
-  <line x1="42" y1="190.3" x2="414" y2="190.3" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
-  <polyline points="42.0,194.0 54.8,194.0 67.7,194.0 80.5,194.0 93.3,184.1 106.1,191.7 119.0,176.6 131.8,134.3 144.6,194.0 157.4,194.0 170.3,189.9 183.1,194.0 195.9,180.1 208.8,194.0 221.6,194.0 234.4,194.0 247.2,194.0 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,194.0 324.2,194.0 337.0,194.0 349.9,189.4 362.7,194.0 375.5,194.0 388.3,194.0 401.2,194.0 414.0,194.0" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="93.3" cy="184.1" r="2" fill="#5ad1d8"/><circle cx="106.1" cy="191.7" r="2" fill="#5ad1d8"/><circle cx="119.0" cy="176.6" r="2" fill="#5ad1d8"/><circle cx="131.8" cy="134.3" r="2" fill="#5ad1d8"/><circle cx="170.3" cy="189.9" r="2" fill="#5ad1d8"/><circle cx="195.9" cy="180.1" r="2" fill="#5ad1d8"/><circle cx="349.9" cy="189.4" r="2" fill="#5ad1d8"/>
+  <polygon points="42,194 42.0,194.0 54.8,194.0 67.7,194.0 80.5,194.0 93.3,184.1 106.1,191.7 119.0,176.6 131.8,134.3 144.6,194.0 157.4,194.0 170.3,189.9 183.1,194.0 195.9,180.1 208.8,194.0 221.6,194.0 234.4,194.0 247.2,194.0 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,194.0 324.2,194.0 337.0,194.0 349.9,189.4 362.7,194.0 375.5,194.0 388.3,194.0 401.2,194.0 414.0,193.4 414,194" fill="rgba(90,209,216,0.10)"/>
+  <line x1="42" y1="190.2" x2="414" y2="190.2" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <polyline points="42.0,194.0 54.8,194.0 67.7,194.0 80.5,194.0 93.3,184.1 106.1,191.7 119.0,176.6 131.8,134.3 144.6,194.0 157.4,194.0 170.3,189.9 183.1,194.0 195.9,180.1 208.8,194.0 221.6,194.0 234.4,194.0 247.2,194.0 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,194.0 324.2,194.0 337.0,194.0 349.9,189.4 362.7,194.0 375.5,194.0 388.3,194.0 401.2,194.0 414.0,193.4" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="93.3" cy="184.1" r="2" fill="#5ad1d8"/><circle cx="106.1" cy="191.7" r="2" fill="#5ad1d8"/><circle cx="119.0" cy="176.6" r="2" fill="#5ad1d8"/><circle cx="131.8" cy="134.3" r="2" fill="#5ad1d8"/><circle cx="170.3" cy="189.9" r="2" fill="#5ad1d8"/><circle cx="195.9" cy="180.1" r="2" fill="#5ad1d8"/><circle cx="349.9" cy="189.4" r="2" fill="#5ad1d8"/><circle cx="414.0" cy="193.4" r="2" fill="#5ad1d8"/>
   <text x="42.0" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 24</text>
     
     
@@ -50,5 +50,5 @@
     
     <text x="401.2" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 22</text>
     
-  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">193 contributions · last 30 days</text>
+  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">194 contributions · last 30 days</text>
 </svg>
