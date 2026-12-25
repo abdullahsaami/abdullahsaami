@@ -11,7 +11,7 @@
   <rect x="24" y="60" width="150" height="26" rx="6" fill="#4cc38a" opacity="0.16"/>
   <text x="36" y="78" fill="#4cc38a" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13" font-weight="700">ACTIVE</text>
   <text x="190" y="78" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">last active: 2026-12-25 · 0d ago</text>
-  <text x="24" y="94" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">30d: 9 active days · 90d: 39 active days · last year: 65 active days</text>
+  <text x="24" y="94" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="12">30d: 9 active days · 90d: 38 active days · last year: 65 active days</text>
   <line x1="44" y1="232" x2="896" y2="232" stroke="#223049"/>
   <rect x="58.5" y="230.0" width="42" height="2.0" rx="3" fill="#151d2b"/>
     <text x="79.5" y="250" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Jan</text>
@@ -37,17 +37,17 @@
   <rect x="555.5" y="228.0" width="42" height="4.0" rx="3" fill="#5ad1d8"/>
     <text x="576.5" y="250" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Aug</text>
     <text x="576.5" y="222.0" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">14</text>
-  <rect x="626.5" y="207.8" width="42" height="24.2" rx="3" fill="#5ad1d8"/>
+  <rect x="626.5" y="205.1" width="42" height="26.9" rx="3" fill="#5ad1d8"/>
     <text x="647.5" y="250" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Sep</text>
-    <text x="647.5" y="201.8" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">106</text>
-  <rect x="697.5" y="192.6" width="42" height="39.4" rx="3" fill="#5ad1d8"/>
+    <text x="647.5" y="199.1" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">118</text>
+  <rect x="697.5" y="186.2" width="42" height="45.8" rx="3" fill="#5ad1d8"/>
     <text x="718.5" y="250" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Oct</text>
-    <text x="718.5" y="186.6" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">173</text>
-  <rect x="768.5" y="180.0" width="42" height="52.0" rx="3" fill="#5ad1d8"/>
+    <text x="718.5" y="180.2" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">201</text>
+  <rect x="768.5" y="168.8" width="42" height="63.2" rx="3" fill="#5ad1d8"/>
     <text x="789.5" y="250" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Nov</text>
-    <text x="789.5" y="174.0" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">228</text>
-  <rect x="839.5" y="193.9" width="42" height="38.1" rx="3" fill="#5ad1d8"/>
+    <text x="789.5" y="162.8" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">277</text>
+  <rect x="839.5" y="192.8" width="42" height="39.2" rx="3" fill="#5ad1d8"/>
     <text x="860.5" y="250" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">Dec</text>
-    <text x="860.5" y="187.9" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">167</text>
+    <text x="860.5" y="186.8" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">172</text>
   <text x="24" y="274" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">monthly contributions · public + private · ACTIVE · last active 2026-12-25 (0d ago)</text>
 </svg>
