@@ -39,6 +39,19 @@ async function searchCommitCount(q) {
   }
 }
 
+async function searchTotal(path, q, extraHeaders = {}) {
+  try {
+    const response = await fetch(`https://api.github.com/${path}?q=${encodeURIComponent(q)}&per_page=1`, {
+      headers: { ...headers, ...extraHeaders },
+    });
+    if (!response.ok) return null;
+    const json = await response.json();
+    return json.incomplete_results ? null : json.total_count;
+  } catch {
+    return null;
+  }
+}
+
 async function graphql(query, variables = {}) {
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
@@ -60,6 +73,7 @@ const query = `
       bio
       location
       websiteUrl
+      createdAt
       followers { totalCount }
       following { totalCount }
       publicRepos: repositories(first: 100, ownerAffiliations: [OWNER], privacy: PUBLIC) {
@@ -132,6 +146,59 @@ const activeDays = days.filter((day) => day.contributionCount > 0).length;
 const last30 = days.slice(-30);
 const last30Total = last30.reduce((sum, day) => sum + day.contributionCount, 0);
 const last7Total = days.slice(-7).reduce((sum, day) => sum + day.contributionCount, 0);
+const active30 = last30.filter((day) => day.contributionCount > 0).length;
+const active90 = days.slice(-90).filter((day) => day.contributionCount > 0).length;
+
+const lastActive = [...days].reverse().find((day) => day.contributionCount > 0);
+const daysSinceActive = lastActive
+  ? Math.max(0, Math.floor((Date.now() - new Date(`${lastActive.date}T00:00:00Z`).getTime()) / 86400000))
+  : 999;
+const status = daysSinceActive <= 3 ? 'ACTIVE' : daysSinceActive <= 14 ? 'RECENT' : 'QUIET';
+
+// All-time contributions: GitHub allows at most 1 year per contributionsCollection
+// query, so walk year-by-year from the account creation date to today.
+const created = new Date(data.createdAt || '2026-06-22T00:00:00Z');
+const allDayMap = new Map();
+let cursor = new Date(Date.UTC(created.getUTCFullYear(), created.getUTCMonth(), created.getUTCDate()));
+const today = new Date();
+let guard = 0;
+while (cursor < today && guard < 20) {
+  guard += 1;
+  const end = new Date(cursor);
+  end.setUTCFullYear(end.getUTCFullYear() + 1);
+  const from = cursor.toISOString();
+  const to = (end < today ? end : today).toISOString();
+  try {
+    const chunk = await graphql(
+      `query($login: String!, $from: DateTime!, $to: DateTime!) {
+        user(login: $login) { contributionsCollection(from: $from, to: $to) {
+          contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+        } }
+      }`,
+      { login: LOGIN, from, to }
+    );
+    for (const week of chunk.user.contributionsCollection.contributionCalendar.weeks) {
+      for (const day of week.contributionDays) allDayMap.set(day.date, day.contributionCount);
+    }
+  } catch {
+    break;
+  }
+  cursor = end;
+}
+const allDays = [...allDayMap.entries()].map(([date, count]) => ({ date, contributionCount: count }));
+const allTimeContributions = allDays.reduce((sum, day) => sum + day.contributionCount, 0) || total;
+const allTimeActiveDays = allDays.filter((day) => day.contributionCount > 0).length;
+
+const monthKeys = [];
+for (let offset = 11; offset >= 0; offset -= 1) {
+  const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - offset, 1));
+  monthKeys.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`);
+}
+const monthlyTotals = Object.fromEntries(monthKeys.map((key) => [key, 0]));
+for (const day of days) {
+  const key = day.date.slice(0, 7);
+  if (monthlyTotals[key] !== undefined) monthlyTotals[key] += day.contributionCount;
+}
 const repos = data.publicRepos.nodes;
 const forks = repos.filter((repo) => repo.isFork).length;
 const originals = repos.filter((repo) => !repo.isFork);
@@ -178,6 +245,8 @@ ${body}
 </svg>
 `;
 }
+
+const statusColor = status === 'ACTIVE' ? C.green : status === 'RECENT' ? C.gold : C.pink;
 
 function terminalBar(w, title, meta = '') {
   const metaText = meta
@@ -251,52 +320,105 @@ function bannerSvg(mobile) {
   </g>`);
 }
 
-// ---------------------------------------------------------------- stats
+// ---------------------------------------------------------- stat cards
+const yearFloor = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
 const totalCommits = (await searchCommitCount(`author:${LOGIN}`)) ?? cc.totalCommitContributions;
-const statCells = [
-  [String(total), 'contributions', `active ${activeDays}d`, C.accent],
-  [String(totalCommits), 'total commits', 'public + private', C.green],
+const yearCommits = (await searchCommitCount(`author:${LOGIN} committer-date:>=${yearFloor}`)) ?? cc.totalCommitContributions;
+const allTimePRs = (await searchTotal('search/issues', `type:pr author:${LOGIN}`)) ?? cc.totalPullRequestContributions;
+
+const allTimeCells = [
+  [String(allTimeContributions), 'contributions', 'all time · all repos', C.accent],
+  [String(totalCommits), 'total commits', 'all time · public + private', C.green],
+  [String(allTimePRs), 'pull requests', 'all time', C.purple],
   [String(repos.length), 'public repos', `${originals.length} built / ${forks} fork`, C.accent],
   [privateCount, 'private repos', 'account wide', C.gold],
   [String(stars), 'stars earned', `across ${repos.filter((r) => r.stargazerCount > 0).length} repos`, C.green],
-  [`${current}d`, 'day streak', 'live', C.accent],
-  [`${longest}d`, 'longest streak', `${activeDays} active days`, C.text],
-  [String(cc.totalPullRequestContributions), 'pull requests · 1y', 'opened', C.purple],
+  [String(data.followers.totalCount), 'followers', 'all time', C.text2],
+  [String(allTimeActiveDays), 'active days', 'all time', C.text],
 ];
 
-function statsSvg(mobile) {
+const yearCells = [
+  [String(total), 'contributions', 'last 12 months', C.accent],
+  [String(yearCommits), 'commits', 'last 12 months · all repos', C.green],
+  [String(activeDays), 'active days', 'last 12 months', C.text],
+  [String(cc.totalPullRequestContributions), 'pull requests', 'last 12 months', C.purple],
+  [`${current}d`, 'current streak', 'live', C.accent],
+  [`${longest}d`, 'longest streak', 'last 12 months', C.gold],
+  [String(last30Total), 'contributions', 'last 30 days', C.green],
+  [String(last7Total), 'contributions', 'last 7 days', C.text2],
+];
+
+function gridCard(mobile, cells, title, aria, meta) {
   if (mobile) {
-    const cells = statCells.map(([value, label, sub, color], index) => {
-      const col = index % 2;
-      const row = Math.floor(index / 2);
-      const x = col === 0 ? 110 : 330;
-      const y = 92 + row * 104;
+    const body = cells.map(([value, label, sub, color], index) => {
+      const lastOdd = cells.length % 2 === 1 && index === cells.length - 1;
+      const x = lastOdd ? 220 : index % 2 === 0 ? 110 : 330;
+      const y = 92 + Math.floor(index / 2) * 104;
       return `    <g text-anchor="middle" font-family="${MONO}">
       <text x="${x}" y="${y}" fill="${color}" font-size="34" font-weight="500">${esc(value)}</text>
       <text x="${x}" y="${y + 23}" fill="${C.text2}" font-size="14">${esc(label)}</text>
       <text x="${x}" y="${y + 40}" fill="${C.text3}" font-size="11">${esc(sub)}</text>
     </g>`;
     });
-    return svg(440, 470, 'Live GitHub statistics for Abdullah Saami', `  ${terminalBar(440, '~/stats')}
+    return svg(440, 470, aria, `  ${terminalBar(440, title)}
   <line x1="220" y1="46" x2="220" y2="470" stroke="${C.grid}"/>
 ${[150, 254, 358].map((y) => `  <line x1="20" y1="${y}" x2="420" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
-${cells.join('\n')}`);
+${body.join('\n')}`);
   }
-  const cells = statCells.map(([value, label, sub, color], index) => {
-    const col = index % 4;
-    const row = Math.floor(index / 4);
-    const x = 115 + col * 230;
-    const y = 105 + row * 105;
+  const body = cells.map(([value, label, sub, color], index) => {
+    const x = 115 + (index % 4) * 230;
+    const y = 105 + Math.floor(index / 4) * 105;
     return `    <g text-anchor="middle" font-family="${MONO}">
       <text x="${x}" y="${y}" fill="${color}" font-size="36" font-weight="500">${esc(value)}</text>
       <text x="${x}" y="${y + 25}" fill="${C.text2}" font-size="13">${esc(label)}</text>
       <text x="${x}" y="${y + 44}" fill="${C.text3}" font-size="10">${esc(sub)}</text>
     </g>`;
   });
-  return svg(920, 270, 'Live GitHub statistics for Abdullah Saami', `  ${terminalBar(920, '~/stats --live', `refreshed ${stamp}`)}
+  return svg(920, 270, aria, `  ${terminalBar(920, title, meta)}
 ${[230, 460, 690].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="270" stroke="${C.grid}"/>`).join('\n')}
   <line x1="20" y1="165" x2="900" y2="165" stroke="${C.grid}"/>
-${cells.join('\n')}`);
+${body.join('\n')}`);
+}
+
+function statsSvg(mobile) {
+  return gridCard(mobile, allTimeCells, '~/stats --all-time', 'All-time GitHub statistics for Abdullah Saami', `refreshed ${stamp}`);
+}
+function yearSvg(mobile) {
+  return gridCard(mobile, yearCells, '~/stats --last-12-months', 'Last 12 months GitHub statistics for Abdullah Saami', `refreshed ${stamp}`);
+}
+
+// -------------------------------------------------- employer activity
+function activitySvg(mobile) {
+  const w = mobile ? 440 : 920;
+  const h = mobile ? 330 : 290;
+  const max = niceMax(Math.max(1, ...Object.values(monthlyTotals)));
+  const x0 = mobile ? 24 : 44;
+  const x1 = w - 24;
+  const yT = mobile ? 150 : 118;
+  const yB = mobile ? 266 : 232;
+  const slot = (x1 - x0) / monthKeys.length;
+  const barW = mobile ? 14 : 42;
+  const bars = monthKeys.map((key, index) => {
+    const value = monthlyTotals[key];
+    const x = x0 + index * slot + (slot - barW) / 2;
+    const barH = value === 0 ? 2 : Math.max(4, (value / max) * (yB - yT));
+    const label = new Date(`${key}-01T00:00:00Z`).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    return `<rect x="${x.toFixed(1)}" y="${(yB - barH).toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="3" fill="${value === 0 ? '#151d2b' : C.accent}"/>
+    <text x="${(x + barW / 2).toFixed(1)}" y="${yB + 18}" text-anchor="middle" fill="${C.text3}" font-family="${MONO}" font-size="${mobile ? 8 : 10}">${esc(label)}</text>
+    <text x="${(x + barW / 2).toFixed(1)}" y="${(yB - barH - 6).toFixed(1)}" text-anchor="middle" fill="${C.text2}" font-family="${MONO}" font-size="${mobile ? 8 : 9}">${value}</text>`;
+  }).join('\n  ');
+  const statusLine = `${status} · last active ${lastActive ? lastActive.date : 'unknown'} (${daysSinceActive}d ago)`;
+  const recency = mobile
+    ? `<text x="20" y="94" fill="${C.text2}" font-family="${MONO}" font-size="11">${esc(`30d: ${active30} active days · 90d: ${active90} active`)}</text>`
+    : `<text x="24" y="94" fill="${C.text2}" font-family="${MONO}" font-size="12">${esc(`30d: ${active30} active days · 90d: ${active90} active days · last year: ${activeDays} active days`)}</text>`;
+  return svg(w, h, 'Live activity status for Abdullah Saami', `  ${terminalBar(w, '~/activity --status', `refreshed ${stamp}`)}
+  <rect x="${mobile ? 20 : 24}" y="60" width="${mobile ? 120 : 150}" height="26" rx="6" fill="${statusColor}" opacity="0.16"/>
+  <text x="${mobile ? 32 : 36}" y="78" fill="${statusColor}" font-family="${MONO}" font-size="13" font-weight="700">${esc(status)}</text>
+  <text x="${mobile ? 150 : 190}" y="78" fill="${C.text2}" font-family="${MONO}" font-size="${mobile ? 10 : 12}">${esc(`last active: ${lastActive ? lastActive.date : 'unknown'} · ${daysSinceActive}d ago`)}</text>
+  ${recency}
+  <line x1="${x0}" y1="${yB}" x2="${x1}" y2="${yB}" stroke="${C.stroke}"/>
+  ${bars}
+  ${mobile ? `<text x="20" y="${h - 14}" fill="${C.text3}" font-family="${MONO}" font-size="10">monthly contributions · public + private</text>` : `<text x="24" y="${h - 16}" fill="${C.text3}" font-family="${MONO}" font-size="10">monthly contributions · public + private · ${esc(statusLine)}</text>`}`);
 }
 
 // --------------------------------------------------------------- streak
@@ -471,6 +593,10 @@ const files = {
   'banner-mobile.svg': bannerSvg(true),
   'stats.svg': statsSvg(false),
   'stats-mobile.svg': statsSvg(true),
+  'year.svg': yearSvg(false),
+  'year-mobile.svg': yearSvg(true),
+  'activity.svg': activitySvg(false),
+  'activity-mobile.svg': activitySvg(true),
   'streak.svg': streakSvg(false),
   'streak-mobile.svg': streakSvg(true),
   'graph.svg': graphSvg(false),
@@ -485,4 +611,4 @@ for (const [name, content] of Object.entries(files)) {
   writeFileSync(join(ASSETS, name), content);
 }
 
-console.log(`Refreshed ${LOGIN} telemetry: ${total} contributions, ${current}d streak, ${repos.length} repos, ${stars} stars, ${files ? Object.keys(files).length : 0} assets`);
+console.log(`Refreshed ${LOGIN} telemetry: all-time ${allTimeContributions} contributions / ${totalCommits} commits / ${allTimePRs} PRs, 1y ${total} contributions / ${yearCommits} commits, status ${status} (${daysSinceActive}d), ${Object.keys(files).length} assets`);

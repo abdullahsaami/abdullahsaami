@@ -22,7 +22,21 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/stats-mobile.svg" />
-    <img src="assets/stats.svg" width="100%" alt="Live statistics including private repositories" />
+    <img src="assets/stats.svg" width="100%" alt="All-time GitHub statistics including private repositories" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/year-mobile.svg" />
+    <img src="assets/year.svg" width="100%" alt="Last 12 months GitHub statistics" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/abdullahsaami/abdullahsaami/main/assets/activity-mobile.svg" />
+    <img src="assets/activity.svg" width="100%" alt="Live activity status and monthly contribution history" />
   </picture>
 </p>
 
