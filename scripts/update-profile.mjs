@@ -26,6 +26,19 @@ const esc = (value) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&apos;');
 
+async function searchCommitCount(q) {
+  try {
+    const response = await fetch(`https://api.github.com/search/commits?q=${encodeURIComponent(q)}&per_page=1`, {
+      headers: { ...headers, Accept: 'application/vnd.github.cloak-preview' },
+    });
+    if (!response.ok) return null;
+    const json = await response.json();
+    return json.incomplete_results ? null : json.total_count;
+  } catch {
+    return null;
+  }
+}
+
 async function graphql(query, variables = {}) {
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
@@ -239,14 +252,15 @@ function bannerSvg(mobile) {
 }
 
 // ---------------------------------------------------------------- stats
+const totalCommits = (await searchCommitCount(`author:${LOGIN}`)) ?? cc.totalCommitContributions;
 const statCells = [
   [String(total), 'contributions', `active ${activeDays}d`, C.accent],
+  [String(totalCommits), 'total commits', 'public + private', C.green],
   [String(repos.length), 'public repos', `${originals.length} built / ${forks} fork`, C.accent],
   [privateCount, 'private repos', 'account wide', C.gold],
   [String(stars), 'stars earned', `across ${repos.filter((r) => r.stargazerCount > 0).length} repos`, C.green],
   [`${current}d`, 'day streak', 'live', C.accent],
   [`${longest}d`, 'longest streak', `${activeDays} active days`, C.text],
-  [String(cc.totalCommitContributions), 'commits · 1y', 'public activity', C.text2],
   [String(cc.totalPullRequestContributions), 'pull requests · 1y', 'opened', C.purple],
 ];
 
