@@ -46,8 +46,8 @@
   <rect x="360.0" y="201.7" width="14" height="64.3" rx="3" fill="#5ad1d8"/>
     <text x="367.0" y="284" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="8">Nov</text>
     <text x="367.0" y="195.7" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="8">277</text>
-  <rect x="392.7" y="225.2" width="14" height="40.8" rx="3" fill="#5ad1d8"/>
+  <rect x="392.7" y="224.2" width="14" height="41.8" rx="3" fill="#5ad1d8"/>
     <text x="399.7" y="284" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="8">Dec</text>
-    <text x="399.7" y="219.2" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="8">176</text>
+    <text x="399.7" y="218.2" text-anchor="middle" fill="#a3a9b8" font-family="Consolas, 'SFMono-Regular', monospace" font-size="8">180</text>
   <text x="20" y="316" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">monthly contributions · public + private</text>
 </svg>
