@@ -426,7 +426,7 @@ function streakSvg(mobile) {
   const cells = [
     [`${current}d`, 'current streak', 'live', C.accent],
     [`${longest}d`, 'longest streak', 'record', C.gold],
-    [String(total), 'contributions', 'all time', C.green],
+    [String(allTimeContributions), 'contributions', 'all time', C.green],
   ];
   if (mobile) {
     return svg(440, 180, 'Live contribution streak', `  ${terminalBar(440, '~/streak')}
