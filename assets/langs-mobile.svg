@@ -12,13 +12,13 @@
     <text x="20" y="84" fill="#a3a9b8" font-size="13">TypeScript</text>
     <text x="420" y="84" text-anchor="end" fill="#7a8296" font-size="12">56%</text>
     <rect x="20" y="92" width="400" height="9" rx="4" fill="#151d2b"/>
-    <rect x="20" y="92" width="223.6" height="9" rx="4" fill="#3178c6"/>
+    <rect x="20" y="92" width="223.7" height="9" rx="4" fill="#3178c6"/>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="20" y="126" fill="#a3a9b8" font-size="13">Python</text>
     <text x="420" y="126" text-anchor="end" fill="#7a8296" font-size="12">20%</text>
     <rect x="20" y="134" width="400" height="9" rx="4" fill="#151d2b"/>
-    <rect x="20" y="134" width="80.0" height="9" rx="4" fill="#3572A5"/>
+    <rect x="20" y="134" width="79.9" height="9" rx="4" fill="#3572A5"/>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="20" y="168" fill="#a3a9b8" font-size="13">JavaScript</text>
