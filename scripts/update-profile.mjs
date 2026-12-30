@@ -390,12 +390,12 @@ function yearSvg(mobile) {
 // -------------------------------------------------- employer activity
 function activitySvg(mobile) {
   const w = mobile ? 440 : 920;
-  const h = mobile ? 330 : 290;
+  const h = mobile ? 350 : 310;
   const max = niceMax(Math.max(1, ...Object.values(monthlyTotals)));
   const x0 = mobile ? 24 : 44;
   const x1 = w - 24;
-  const yT = mobile ? 150 : 118;
-  const yB = mobile ? 266 : 232;
+  const yT = mobile ? 168 : 142;
+  const yB = mobile ? 284 : 248;
   const slot = (x1 - x0) / monthKeys.length;
   const barW = mobile ? 14 : 42;
   const bars = monthKeys.map((key, index) => {
@@ -409,13 +409,14 @@ function activitySvg(mobile) {
   }).join('\n  ');
   const statusLine = `${status} · last active ${lastActive ? lastActive.date : 'unknown'} (${daysSinceActive}d ago)`;
   const recency = mobile
-    ? `<text x="20" y="94" fill="${C.text2}" font-family="${MONO}" font-size="11">${esc(`30d: ${active30} active days · 90d: ${active90} active`)}</text>`
-    : `<text x="24" y="94" fill="${C.text2}" font-family="${MONO}" font-size="12">${esc(`30d: ${active30} active days · 90d: ${active90} active days · last year: ${activeDays} active days`)}</text>`;
+    ? `<text x="20" y="116" fill="${C.text2}" font-family="${MONO}" font-size="11">${esc(`30d: ${active30} active days · 90d: ${active90} active`)}</text>`
+    : `<text x="24" y="116" fill="${C.text2}" font-family="${MONO}" font-size="12">${esc(`30d: ${active30} active days · 90d: ${active90} active days · last year: ${activeDays} active days`)}</text>`;
   return svg(w, h, 'Live activity status for Abdullah Saami', `  ${terminalBar(w, '~/activity --status', `refreshed ${stamp}`)}
-  <rect x="${mobile ? 20 : 24}" y="60" width="${mobile ? 120 : 150}" height="26" rx="6" fill="${statusColor}" opacity="0.16"/>
-  <text x="${mobile ? 32 : 36}" y="78" fill="${statusColor}" font-family="${MONO}" font-size="13" font-weight="700">${esc(status)}</text>
-  <text x="${mobile ? 150 : 190}" y="78" fill="${C.text2}" font-family="${MONO}" font-size="${mobile ? 10 : 12}">${esc(`last active: ${lastActive ? lastActive.date : 'unknown'} · ${daysSinceActive}d ago`)}</text>
+  <rect x="${mobile ? 20 : 24}" y="58" width="${mobile ? 120 : 150}" height="28" rx="6" fill="${statusColor}" opacity="0.16"/>
+  <text x="${mobile ? 32 : 36}" y="77" fill="${statusColor}" font-family="${MONO}" font-size="13" font-weight="700">${esc(status)}</text>
+  <text x="${mobile ? 150 : 190}" y="77" fill="${C.text2}" font-family="${MONO}" font-size="${mobile ? 10 : 12}">${esc(`last active: ${lastActive ? lastActive.date : 'unknown'} · ${daysSinceActive}d ago`)}</text>
   ${recency}
+  <line x1="20" y1="132" x2="${w - 20}" y2="132" stroke="${C.grid}"/>
   <line x1="${x0}" y1="${yB}" x2="${x1}" y2="${yB}" stroke="${C.stroke}"/>
   ${bars}
   ${mobile ? `<text x="20" y="${h - 14}" fill="${C.text3}" font-family="${MONO}" font-size="10">monthly contributions · public + private</text>` : `<text x="24" y="${h - 16}" fill="${C.text3}" font-family="${MONO}" font-size="10">monthly contributions · public + private · ${esc(statusLine)}</text>`}`);
