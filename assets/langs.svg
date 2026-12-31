@@ -11,31 +11,31 @@
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="24" y="82" fill="#a3a9b8" font-size="12">TypeScript</text>
     <rect x="170" y="72" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="72" width="338.8" height="11" rx="4" fill="#3178c6"/>
-    <text x="800" y="82" fill="#7a8296" font-size="11">56%</text>
+    <rect x="170" y="72" width="328.0" height="11" rx="4" fill="#3178c6"/>
+    <text x="800" y="82" fill="#7a8296" font-size="11">55%</text>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="24" y="116" fill="#a3a9b8" font-size="12">Python</text>
     <rect x="170" y="106" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="106" width="121.1" height="11" rx="4" fill="#3572A5"/>
-    <text x="800" y="116" fill="#7a8296" font-size="11">20%</text>
+    <rect x="170" y="106" width="136.5" height="11" rx="4" fill="#3572A5"/>
+    <text x="800" y="116" fill="#7a8296" font-size="11">23%</text>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="24" y="150" fill="#a3a9b8" font-size="12">JavaScript</text>
     <rect x="170" y="140" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="140" width="74.4" height="11" rx="4" fill="#f1e05a"/>
+    <rect x="170" y="140" width="72.0" height="11" rx="4" fill="#f1e05a"/>
     <text x="800" y="150" fill="#7a8296" font-size="11">12%</text>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="24" y="184" fill="#a3a9b8" font-size="12">HTML</text>
     <rect x="170" y="174" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="174" width="45.8" height="11" rx="4" fill="#e34c26"/>
-    <text x="800" y="184" fill="#7a8296" font-size="11">8%</text>
+    <rect x="170" y="174" width="44.3" height="11" rx="4" fill="#e34c26"/>
+    <text x="800" y="184" fill="#7a8296" font-size="11">7%</text>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="24" y="218" fill="#a3a9b8" font-size="12">CSS</text>
     <rect x="170" y="208" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="208" width="19.9" height="11" rx="4" fill="#663399"/>
+    <rect x="170" y="208" width="19.2" height="11" rx="4" fill="#663399"/>
     <text x="800" y="218" fill="#7a8296" font-size="11">3%</text>
   </g>
 </svg>
