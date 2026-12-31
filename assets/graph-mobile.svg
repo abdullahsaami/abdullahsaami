@@ -16,10 +16,10 @@
     <text x="34" y="119.7" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">67</text>
   <line x1="42" y1="78.0" x2="414" y2="78.0" stroke="rgba(238,240,245,0.05)"/>
     <text x="34" y="81.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">100</text>
-  <polygon points="42,194 42.0,194.0 54.8,194.0 67.7,180.1 80.5,194.0 93.3,166.2 106.1,194.0 119.0,194.0 131.8,194.0 144.6,194.0 157.4,194.0 170.3,194.0 183.1,194.0 195.9,194.0 208.8,194.0 221.6,194.0 234.4,194.0 247.2,184.7 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,192.8 324.2,194.0 337.0,162.7 349.9,172.0 362.7,167.3 375.5,180.1 388.3,178.9 401.2,132.5 414.0,182.4 414,194" fill="rgba(90,209,216,0.10)"/>
-  <line x1="42" y1="186.2" x2="414" y2="186.2" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
-  <polyline points="42.0,194.0 54.8,194.0 67.7,180.1 80.5,194.0 93.3,166.2 106.1,194.0 119.0,194.0 131.8,194.0 144.6,194.0 157.4,194.0 170.3,194.0 183.1,194.0 195.9,194.0 208.8,194.0 221.6,194.0 234.4,194.0 247.2,184.7 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,192.8 324.2,194.0 337.0,162.7 349.9,172.0 362.7,167.3 375.5,180.1 388.3,178.9 401.2,132.5 414.0,182.4" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="67.7" cy="180.1" r="2" fill="#5ad1d8"/><circle cx="93.3" cy="166.2" r="2" fill="#5ad1d8"/><circle cx="247.2" cy="184.7" r="2" fill="#5ad1d8"/><circle cx="311.4" cy="192.8" r="2" fill="#5ad1d8"/><circle cx="337.0" cy="162.7" r="2" fill="#5ad1d8"/><circle cx="349.9" cy="172.0" r="2" fill="#5ad1d8"/><circle cx="362.7" cy="167.3" r="2" fill="#5ad1d8"/><circle cx="375.5" cy="180.1" r="2" fill="#5ad1d8"/><circle cx="388.3" cy="178.9" r="2" fill="#5ad1d8"/><circle cx="401.2" cy="132.5" r="2" fill="#5ad1d8"/><circle cx="414.0" cy="182.4" r="2" fill="#5ad1d8"/>
+  <polygon points="42,194 42.0,194.0 54.8,194.0 67.7,180.1 80.5,194.0 93.3,166.2 106.1,194.0 119.0,194.0 131.8,194.0 144.6,194.0 157.4,194.0 170.3,194.0 183.1,194.0 195.9,194.0 208.8,194.0 221.6,194.0 234.4,194.0 247.2,184.7 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,192.8 324.2,194.0 337.0,162.7 349.9,172.0 362.7,167.3 375.5,180.1 388.3,178.9 401.2,132.5 414.0,174.3 414,194" fill="rgba(90,209,216,0.10)"/>
+  <line x1="42" y1="185.9" x2="414" y2="185.9" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <polyline points="42.0,194.0 54.8,194.0 67.7,180.1 80.5,194.0 93.3,166.2 106.1,194.0 119.0,194.0 131.8,194.0 144.6,194.0 157.4,194.0 170.3,194.0 183.1,194.0 195.9,194.0 208.8,194.0 221.6,194.0 234.4,194.0 247.2,184.7 260.1,194.0 272.9,194.0 285.7,194.0 298.6,194.0 311.4,192.8 324.2,194.0 337.0,162.7 349.9,172.0 362.7,167.3 375.5,180.1 388.3,178.9 401.2,132.5 414.0,174.3" fill="none" stroke="#5ad1d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="67.7" cy="180.1" r="2" fill="#5ad1d8"/><circle cx="93.3" cy="166.2" r="2" fill="#5ad1d8"/><circle cx="247.2" cy="184.7" r="2" fill="#5ad1d8"/><circle cx="311.4" cy="192.8" r="2" fill="#5ad1d8"/><circle cx="337.0" cy="162.7" r="2" fill="#5ad1d8"/><circle cx="349.9" cy="172.0" r="2" fill="#5ad1d8"/><circle cx="362.7" cy="167.3" r="2" fill="#5ad1d8"/><circle cx="375.5" cy="180.1" r="2" fill="#5ad1d8"/><circle cx="388.3" cy="178.9" r="2" fill="#5ad1d8"/><circle cx="401.2" cy="132.5" r="2" fill="#5ad1d8"/><circle cx="414.0" cy="174.3" r="2" fill="#5ad1d8"/>
   <text x="42.0" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 02</text>
     
     
@@ -50,5 +50,5 @@
     
     <text x="401.2" y="214" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 30</text>
     
-  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">202 contributions · last 30 days</text>
+  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">209 contributions · last 30 days</text>
 </svg>
